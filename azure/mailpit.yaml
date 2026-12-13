@@ -1,0 +1,35 @@
+# Mailpit: servidor SMTP de pruebas. Captura todos los correos sin entregarlos
+# y expone una UI/API web para contarlos e inspeccionarlos.
+# Guia completa: docs/DESPLIEGUE-AZURE.md
+#
+# Uso:
+#   1. Reemplazar <ENVIRONMENT_ID> con:
+#        az containerapp env show -g <RESOURCE_GROUP> -n <ENVIRONMENT> --query id -o tsv
+#   2. az containerapp create -g <RESOURCE_GROUP> -n mailpit --yaml azure/mailpit.yaml
+#   3. Apuntar batch-service a Mailpit:
+#        az containerapp update -g <RESOURCE_GROUP> -n batch-service --set-env-vars MAIL_HOST=mailpit MAIL_PORT=1025
+#   4. Al terminar: az containerapp delete -g <RESOURCE_GROUP> -n mailpit
+properties:
+  environmentId: <ENVIRONMENT_ID>
+  configuration:
+    ingress:
+      external: true            # UI web publica para inspeccionar los correos
+      targetPort: 8025
+      transport: http
+      additionalPortMappings:
+        - external: false       # SMTP solo visible DENTRO del environment
+          targetPort: 1025
+          exposedPort: 1025
+  template:
+    containers:
+      - name: mailpit
+        image: docker.io/axllent/mailpit:v1.21
+        env:
+          - name: MP_MAX_MESSAGES
+            value: "50000"      # correos retenidos; debe superar el volumen mas grande del benchmark
+        resources:
+          cpu: 0.5
+          memory: 1Gi
+    scale:
+      minReplicas: 1
+      maxReplicas: 1
