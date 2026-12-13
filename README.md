@@ -1,0 +1,98 @@
+# 02-NOTIFICACIONES-MASIVAS-SPRING-BATCH
+
+Alternativa de **procesamiento por lotes (Spring Batch)** del sistema de notificaciones masivas. Es una de las
+tres arquitecturas comparadas en la tesis *"Exploración de arquitecturas distribuidas: revisión investigativa y
+propuesta de un sistema de notificaciones masivas basado en buenas prácticas"*:
+
+| Alternativa | Repositorio |
+|---|---|
+| Lotes (Spring Batch) | **este** |
+| Microservicios síncronos (Spring Cloud) | [01-NOTIFICACIONES-MASIVAS-SPRING-CLOUD](https://github.com/Rincon10/01-NOTIFICACIONES-MASIVAS-SPRING-CLOUD) |
+| Microservicios por eventos (Kafka) | [DOCUMENT-NOTIFICATION-SYSTEM](https://github.com/Rincon10/DOCUMENT-NOTIFICATION-SYSTEM) |
+
+Antes era el módulo `05-batch-service` del repositorio de Spring Cloud y enviaba cada correo por HTTP al gateway.
+Ahora es independiente: lee los clientes de PostgreSQL y envía por SMTP directamente a
+[Mailpit](https://mailpit.axllent.org/), el mismo servidor de pruebas que usan las otras dos alternativas.
+
+## Diseño del job
+
+```
+POST /api/jobs/notifications ──► notificationJob (asíncrono, responde 202)
+                                   └─ notificationManagerStep  (particionado local, gridSize particiones)
+                                        ├─ worker:partition0  ids [a..b]  JdbcPagingItemReader → processor → writer SMTP
+                                        ├─ worker:partition1  ids [b+1..c]
+                                        └─ ...                (hilos del pool partitionTaskExecutor)
+```
+
+| Aspecto | Implementación |
+|---|---|
+| Lectura | `JdbcPagingItemReader` paginado por `id`, con un rango por partición |
+| Procesamiento | Arma el correo. Las direcciones inválidas se **filtran** (`filterCount`) y no hacen fallar el lote |
+| Escritura | Un `send(MimeMessage...)` por chunk, es decir, **una conexión SMTP por chunk** |
+| Transaccionalidad | Un commit de metadatos por chunk (`BATCH_STEP_EXECUTION`) |
+| Fallos transitorios | Reintento del chunk (`BATCH_MAIL_RETRY_LIMIT`, backoff exponencial de 0,5 s a 5 s) |
+| Fallo persistente | El step queda `FAILED` (no se omiten correos) y `POST /api/jobs/{id}/restart` retoma solo las particiones pendientes desde el último chunk confirmado |
+| Semántica de entrega | **Al menos una vez**: si un chunk falla a mitad de envío, al reintentarlo se reenvían sus correos ya aceptados (duplicados acotados a un chunk por partición) |
+| Escalado vertical | `gridSize` particiones en paralelo, con `BATCH_MAX_THREADS` como techo |
+| Escalado horizontal | Varias instancias se reparten el rango de ids con `shardIndex`/`shardCount` (sharding estático sobre la misma BD). El particionado remoto (manager/worker por mensajería) sería el paso siguiente |
+
+## Ejecución
+
+### Docker (PostgreSQL + Mailpit + batch-service)
+
+```bash
+docker compose up --build -d
+curl -X POST "http://localhost:8081/api/clients/seed?count=2000"
+curl -X POST http://localhost:8081/api/jobs/notifications -H "Content-Type: application/json" -d '{"gridSize":4}'
+curl http://localhost:8081/api/jobs/1         # estado, duración, readCount/writeCount, correos/s
+# Correos en Mailpit: http://localhost:8025
+```
+
+### Sin Docker (H2 en memoria)
+
+```bash
+cd batch-service
+mvn -B package
+SPRING_PROFILES_ACTIVE=h2 MAIL_HOST=localhost MAIL_PORT=1025 java -jar target/batch-service-0.0.1-SNAPSHOT.jar
+```
+
+## API
+
+| Método | Ruta | Descripción |
+|---|---|---|
+| `POST` | `/api/clients/seed?count=N[&domain=mailpit.test][&reset=true]` | Genera N clientes sintéticos con correo único |
+| `GET` | `/api/clients/count` | Total de clientes |
+| `POST` | `/api/jobs/notifications` | Lanza el job. Cuerpo opcional: `{"gridSize":4,"minId":1,"maxId":20000,"shardIndex":0,"shardCount":3}` |
+| `GET` | `/api/jobs/{id}` | Estado agregado de todas las particiones |
+| `POST` | `/api/jobs/{id}/restart` | Reinicia una ejecución `FAILED` o `STOPPED` |
+| `GET` | `/actuator/metrics`, `/actuator/prometheus` | Métricas de Spring Batch (`spring.batch.*`) |
+
+`202 Accepted` solo significa que el job se aceptó. La entrega se mide con `writeCount` y con el conteo de Mailpit.
+
+## Variables de entorno
+
+| Variable | Default | Uso |
+|---|---|---|
+| `DB_HOST` `DB_PORT` `DB_NAME` `DB_USER` `DB_PASSWORD` | `localhost` `5432` `notifications` `postgres` `admin` | PostgreSQL |
+| `DB_EXTRA_PARAMS` | vacío | Por ejemplo `?sslmode=require` en Azure |
+| `DB_POOL_SIZE` | `20` | Debe superar `BATCH_MAX_THREADS` |
+| `BATCH_CHUNK_SIZE` | `100` | Registros por chunk (commit + conexión SMTP) |
+| `BATCH_MAX_THREADS` | `8` | Hilos para particiones |
+| `BATCH_GRID_SIZE` | `4` | Particiones por defecto |
+| `BATCH_MAIL_RETRY_LIMIT` | `3` | Reintentos por chunk |
+| `MAIL_HOST` `MAIL_PORT` | `localhost` `1025` | Servidor SMTP (Mailpit) |
+| `MAIL_SMTP_AUTH` `MAIL_SMTP_STARTTLS_ENABLE` `MAIL_USERNAME` `MAIL_PASSWORD` | `false` `false` | Para un SMTP real (Gmail) |
+| `MAIL_FROM` `MAIL_SUBJECT` | | Remitente y asunto |
+
+## Pruebas
+
+`mvn -B test` (desde `batch-service/`) usa H2 y un SMTP en memoria (GreenMail), así que no necesita Docker. Incluye:
+- envío de un correo por cliente repartido en 4 particiones;
+- sharding entre dos ejecuciones sin solapamiento;
+- **recuperación**: con el SMTP caído el job queda `FAILED`; al levantarlo, el reinicio completa los correos pendientes.
+
+## Benchmark y despliegue
+
+- Protocolo comparativo de las tres alternativas: `docs/BENCHMARK-COMPARATIVO.md` en el repositorio de Spring Cloud.
+- Script: `./scripts/benchmark.sh <volumen> <gridSize> [repetición]`.
+- Azure Container Apps: [docs/DESPLIEGUE-AZURE.md](docs/DESPLIEGUE-AZURE.md).
