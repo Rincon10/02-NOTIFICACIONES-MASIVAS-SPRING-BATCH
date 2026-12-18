@@ -1,0 +1,61 @@
+# Alternativa por lotes (Spring Batch) + PostgreSQL + Mailpit.
+#
+#   docker compose up --build -d
+#   curl -X POST "http://localhost:8081/api/clients/seed?count=2000"
+#   curl -X POST http://localhost:8081/api/jobs/notifications -H "Content-Type: application/json" -d '{"gridSize":4}'
+#   curl http://localhost:8081/api/jobs/1
+#   Mailpit: http://localhost:8025
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    ports: ["5433:5432"]
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: notifications
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks: [spring-batch]
+
+  mailpit:
+    image: axllent/mailpit:v1.21
+    ports:
+      - "8025:8025"
+      - "1025:1025"
+    environment:
+      MP_MAX_MESSAGES: ${MP_MAX_MESSAGES:-50000}
+    networks: [spring-batch]
+
+  batch-service:
+    build: ./batch-service
+    ports: ["8081:8081"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
+    environment:
+      DB_HOST: postgres
+      DB_NAME: notifications
+      DB_USER: postgres
+      DB_PASSWORD: admin
+      MAIL_HOST: mailpit
+      MAIL_PORT: 1025
+      BATCH_CHUNK_SIZE: ${BATCH_CHUNK_SIZE:-100}
+      BATCH_MAX_THREADS: ${BATCH_MAX_THREADS:-8}
+      BATCH_GRID_SIZE: ${BATCH_GRID_SIZE:-4}
+    # Mismos recursos que cada contenedor del benchmark en Azure (0.5 vCPU / 1 GiB)
+    deploy:
+      resources:
+        limits:
+          cpus: "${BATCH_CPUS:-0.5}"
+          memory: 1g
+    networks: [spring-batch]
+
+networks:
+  spring-batch:
+    name: spring-batch
