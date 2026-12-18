@@ -1,6 +1,7 @@
 package com.escuelaing.edu.co.distribuited_systems.batch_service.service;
 
 import com.escuelaing.edu.co.distribuited_systems.batch_service.config.NotificationBatchProperties;
+import com.escuelaing.edu.co.distribuited_systems.batch_service.document.DocumentType;
 import com.escuelaing.edu.co.distribuited_systems.batch_service.dto.JobLaunchRequest;
 import com.escuelaing.edu.co.distribuited_systems.batch_service.dto.JobStatusResponse;
 import org.springframework.batch.core.BatchStatus;
@@ -18,6 +19,7 @@ import java.time.Duration;
 import java.time.LocalDateTime;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
 
@@ -55,10 +57,12 @@ public class NotificationJobService {
         if (gridSize < 1 || gridSize > MAX_GRID_SIZE) {
             throw new IllegalArgumentException("gridSize debe estar entre 1 y " + MAX_GRID_SIZE);
         }
+        String documentType = resolveDocumentType(request);
         JobParameters parameters = new JobParametersBuilder()
                 .addLong("minId", range[0])
                 .addLong("maxId", range[1])
                 .addLong("gridSize", (long) gridSize)
+                .addString("documentType", documentType)
                 .addString("run.id", UUID.randomUUID().toString())
                 .toJobParameters();
         JobExecution execution = asyncJobLauncher.run(notificationJob, parameters);
@@ -88,6 +92,18 @@ public class NotificationJobService {
             throw new JobExecutionNotFoundException(executionId);
         }
         return execution;
+    }
+
+    /** PDF, HTML o NONE. Queda como parametro del job, asi un reinicio genera el mismo tipo de documento. */
+    private String resolveDocumentType(JobLaunchRequest request) {
+        String value = request.documentType() != null ? request.documentType() : properties.documentType();
+        if (value == null || value.isBlank() || "NONE".equalsIgnoreCase(value.trim())) {
+            return "NONE";
+        }
+        return DocumentType.parse(value)
+                .map(DocumentType::name)
+                .orElseThrow(() -> new IllegalArgumentException(
+                        "documentType no soportado: " + value.trim().toUpperCase(Locale.ROOT) + " (use PDF, HTML o NONE)"));
     }
 
     private long[] resolveRange(JobLaunchRequest request) {

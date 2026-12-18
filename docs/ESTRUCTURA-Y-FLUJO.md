@@ -1,0 +1,219 @@
+# Estructura y flujo de batch-service
+
+Este documento explica cómo está armado el servicio y qué pasa, paso a paso, desde que alguien lanza el job hasta
+que el correo con el PDF llega a Mailpit. Los diagramas usan Mermaid (GitHub los dibuja).
+
+## 1. Estructura del código
+
+```
+batch-service/src/main/java/.../batch_service/
+├── BatchServiceApplication.java        arranque (Spring Boot + @ConfigurationPropertiesScan)
+├── config/
+│   └── NotificationBatchProperties     propiedades batch.* (chunk, hilos, particiones, reintentos, documento, correo)
+├── controller/
+│   ├── ClientController                POST /api/clients/seed, GET /api/clients/count
+│   └── JobController                   POST /api/jobs/notifications, GET /api/jobs/{id}, POST /api/jobs/{id}/restart
+├── service/
+│   ├── ClientSeedService               genera clientes sintéticos e informa el rango de ids
+│   └── NotificationJobService          arma los parámetros del job, lo lanza, consulta y reinicia
+├── job/                                ── el job de Spring Batch ──
+│   ├── NotificationJobConfig           define job, steps, reader, processors, writer, hilos y launcher
+│   ├── ClientIdRangePartitioner        parte el rango de ids en particiones
+│   ├── ClientToEmailProcessor          processor 1: cliente → correo (filtra correos inválidos)
+│   ├── DocumentGenerationProcessor     processor 2: genera el PDF y lo pega al correo
+│   └── SmtpEmailItemWriter             writer: envía el chunk por SMTP con el PDF adjunto
+├── document/
+│   ├── DocumentGenerator               PDF/HTML idéntico al de la arquitectura de eventos
+│   ├── DocumentType                    PDF | HTML
+│   └── GeneratedDocument               id, nombre de archivo, MIME y bytes
+└── dto/
+    ├── Client                          fila de la tabla client (id, name, email)
+    ├── EmailNotification               correo a enviar (+ documento adjunto opcional)
+    ├── JobLaunchRequest                cuerpo de POST /api/jobs/notifications
+    └── JobStatusResponse               estado agregado de la ejecución
+```
+
+Hay dos grupos de tablas en la base de datos (PostgreSQL, o H2 en pruebas):
+
+| Tablas | Para qué |
+|---|---|
+| `client` | Los destinatarios (`schema.sql`). Es la entrada del job |
+| `BATCH_JOB_INSTANCE`, `BATCH_JOB_EXECUTION`, `BATCH_JOB_EXECUTION_PARAMS`, `BATCH_STEP_EXECUTION`, `*_CONTEXT` | Metadatos de Spring Batch: qué se lanzó, con qué parámetros, cuántos registros leyó y escribió cada partición, y hasta dónde llegó. Es lo que permite reiniciar |
+
+## 2. Flujo completo
+
+```mermaid
+sequenceDiagram
+    participant C as Cliente (curl / script)
+    participant API as JobController
+    participant S as NotificationJobService
+    participant L as asyncJobLauncher
+    participant M as notificationManagerStep
+    participant W as Workers (1 hilo por partición)
+    participant DB as PostgreSQL
+    participant SMTP as Mailpit
+
+    C->>API: POST /api/jobs/notifications {gridSize, documentType}
+    API->>S: launch(request)
+    S->>DB: SELECT min(id), max(id) FROM client
+    S->>L: run(job, minId, maxId, gridSize, documentType, run.id)
+    L-->>API: JobExecution (STARTING)
+    API-->>C: 202 Accepted {executionId}
+    L->>M: ejecuta el job en otro hilo
+    M->>M: ClientIdRangePartitioner divide [minId..maxId]
+    par una partición por hilo
+        M->>W: partition0 [a..b]
+        M->>W: partition1 [b+1..c]
+    end
+    loop por cada chunk de batch.chunk-size clientes
+        W->>DB: SELECT id,name,email WHERE id BETWEEN ... (página)
+        W->>W: processor 1: arma el correo / filtra inválidos
+        W->>W: processor 2: genera el PDF
+        W->>SMTP: writer: send(MimeMessage...) con PDF adjunto (1 conexión)
+        W->>DB: commit del avance (BATCH_STEP_EXECUTION)
+    end
+    C->>API: GET /api/jobs/{id}
+    API-->>C: status, readCount, writeCount, correos/s
+```
+
+La API responde `202` apenas acepta el job: el envío sigue en segundo plano. Por eso el progreso se consulta con
+`GET /api/jobs/{id}` y la entrega real se mide en Mailpit.
+
+## 3. El partitioner (`ClientIdRangePartitioner`)
+
+**Qué problema resuelve:** procesar 20.000 clientes en un solo hilo es lento, porque cada envío SMTP espera red.
+El partitioner parte el trabajo en pedazos independientes que se procesan en paralelo.
+
+**Cómo lo hace:** toma el rango de ids `[minId, maxId]` y lo divide en `gridSize` sub-rangos contiguos del mismo
+tamaño (el último puede ser más corto). Cada sub-rango es una **partición**, que se guarda en su propio
+`ExecutionContext` con las claves `minId` y `maxId`.
+
+Ejemplo con 20.000 clientes (ids 1 a 20.000) y `gridSize=4`:
+
+```
+tamaño = ceil(20.000 / 4) = 5.000
+
+partition0  ids     1 ..  5.000
+partition1  ids  5.001 .. 10.000
+partition2  ids 10.001 .. 15.000
+partition3  ids 15.001 .. 20.000
+```
+
+Con 10 clientes y `gridSize=3` el tamaño es `ceil(10/3)=4`: particiones `1..4`, `5..8` y `9..10`.
+
+Detalles que importan:
+
+- **El `gridSize` viene de los parámetros del job**, no del argumento que pasa Spring Batch (que se ignora). Así se
+  puede variar por ejecución en el benchmark sin reiniciar el servicio.
+- **Los rangos no se solapan ni dejan huecos:** cada cliente queda exactamente en una partición. La prueba
+  `ClientIdRangePartitionerTests` lo verifica.
+- **Divide por rango de ids, no por cantidad de filas.** Si hay ids borrados, una partición puede quedar con menos
+  registros que otra. Con los clientes sintéticos (ids consecutivos) el reparto es parejo.
+- **Cada partición queda registrada en `BATCH_STEP_EXECUTION`** como `notificationWorkerStep:partitionN`, con su
+  propio estado y contadores. Esa es la base del reinicio (sección 6).
+
+## 4. La configuración del job (`NotificationJobConfig`)
+
+```mermaid
+flowchart TD
+    J["notificationJob"] --> MS["notificationManagerStep<br/>(step particionado)"]
+    MS -- "ClientIdRangePartitioner<br/>gridSize particiones" --> P0["notificationWorkerStep:partition0"]
+    MS --> P1["notificationWorkerStep:partition1"]
+    MS --> PN["... partitionN"]
+    P0 --> R["clientReader<br/>JdbcPagingItemReader<br/>WHERE id BETWEEN minId AND maxId"]
+    R --> PR1["ClientToEmailProcessor<br/>Client → EmailNotification"]
+    PR1 --> PR2["DocumentGenerationProcessor<br/>genera el PDF"]
+    PR2 --> WR["SmtpEmailItemWriter<br/>send(MimeMessage...) con adjunto"]
+    WR --> MP[("Mailpit")]
+```
+
+Bean por bean:
+
+| Bean | Qué es | Por qué así |
+|---|---|---|
+| `notificationJob` | El job: un solo step, el manager | El job no hace trabajo; solo agrupa los steps y queda registrado en los metadatos |
+| `notificationManagerStep` | Step **particionado**: pide las particiones al partitioner y lanza un worker por cada una en el `partitionTaskExecutor` | Espera a que terminen todos los workers. Si uno falla, el job queda `FAILED` |
+| `notificationWorkerStep` | Step **chunk-oriented**: lee, procesa y escribe en bloques de `batch.chunk-size` | Es la plantilla que se ejecuta una vez por partición, cada una con su rango |
+| `clientReader` | `JdbcPagingItemReader` con `@StepScope` | Lee el rango de *su* partición (`stepExecutionContext['minId'/'maxId']`), paginado y ordenado por `id`. Al paginar por clave, un reinicio sabe desde qué fila seguir |
+| `notificationProcessor` | `CompositeItemProcessor` con `@StepScope`: `ClientToEmailProcessor` y luego `DocumentGenerationProcessor` | El primero arma el correo y **filtra** los correos inválidos (devuelve `null` y cuenta en `filterCount`, sin fallar el chunk). El segundo genera el PDF según el parámetro `documentType` |
+| `SmtpEmailItemWriter` | Writer que recibe el chunk completo | Construye todos los `MimeMessage` (con el PDF adjunto en base64) y los manda en **un solo** `send(...)`: una conexión SMTP por chunk, no una por correo |
+| `faultTolerant().retry(MailException)` | Política de reintento del worker | Un error transitorio del SMTP reintenta el chunk hasta `batch.mail-retry-limit` veces, con espera exponencial de 0,5 s a 5 s. **No hay `skip`**: si sigue fallando, el step falla en vez de perder correos |
+| `clientIdRangePartitioner` | `@StepScope` | Recibe `minId`, `maxId` y `gridSize` de los `jobParameters` |
+| `partitionTaskExecutor` | Pool fijo de `batch.max-threads` hilos | Es el techo real de paralelismo: con `gridSize=8` y 4 hilos, solo corren 4 particiones a la vez |
+| `asyncJobLauncher` | `TaskExecutorJobLauncher` con un executor asíncrono | Hace que la API devuelva `202` de inmediato en vez de bloquearse hasta que termine el job |
+| `documentGenerateTimer` | Métrica `notifications.document.generate` | Tiempo de generación de cada PDF (percentiles) en `/actuator/metrics` y `/actuator/prometheus` |
+
+**`@StepScope`** significa que Spring crea el bean cuando arranca cada step, y no al iniciar la aplicación. Eso
+permite inyectarle valores que solo existen en ese momento: los parámetros del job o el rango de la partición.
+
+### Parámetros del job
+
+`NotificationJobService.launch` arma estos `JobParameters`:
+
+| Parámetro | Origen | Uso |
+|---|---|---|
+| `minId`, `maxId` | Cuerpo de la petición, o el mínimo y máximo de la tabla `client`. Con `shardIndex`/`shardCount` se recorta a la porción de esta instancia | Rango total que reparte el partitioner |
+| `gridSize` | Cuerpo de la petición, o `batch.default-grid-size` | Número de particiones |
+| `documentType` | Cuerpo de la petición, o `batch.document-type` (`PDF` por defecto) | Qué documento genera el processor 2. `NONE` envía sin adjunto |
+| `run.id` | UUID aleatorio | Hace única cada ejecución (Spring Batch no relanza una instancia que ya terminó) y queda impreso en el PDF como *Request ID* |
+
+### Un chunk por dentro
+
+```
+chunk-size = 100
+┌───────────────────────── transacción del chunk ──────────────────────────┐
+│ reader: 100 clientes  →  processor 1 (98 válidos, 2 filtrados)           │
+│                       →  processor 2 (98 PDF)                            │
+│                       →  writer: 1 conexión SMTP, 98 correos con adjunto │
+│ commit: BATCH_STEP_EXECUTION (read=100, filter=2, write=98)              │
+└──────────────────────────────────────────────────────────────────────────┘
+```
+
+Si el `send` falla, no se hace commit: se reintenta el chunk. El PDF se vuelve a generar en cada reintento.
+
+## 5. Escalado
+
+| Nivel | Cómo | Límite |
+|---|---|---|
+| Dentro de una instancia | `gridSize` particiones en paralelo | `BATCH_MAX_THREADS` hilos y `DB_POOL_SIZE` conexiones (una por hilo) |
+| Entre instancias | Cada réplica lanza el job con su `shardIndex` de `shardCount`: el servicio recorta el rango antes de partirlo | Reparto estático: si una instancia cae, su porción espera a que se reinicie |
+
+Ejemplo con 3 réplicas y 20.000 clientes: la réplica 0 procesa 1–6.667, la 1 procesa 6.668–13.334 y la 2 procesa
+13.335–20.000. Cada una, a su vez, parte su porción en `gridSize` particiones.
+
+## 6. Fallos y reinicio
+
+```mermaid
+stateDiagram-v2
+    [*] --> STARTED: POST /api/jobs/notifications
+    STARTED --> COMPLETED: todas las particiones terminan
+    STARTED --> FAILED: el SMTP sigue caído tras los reintentos
+    FAILED --> STARTED: POST /api/jobs/{id}/restart (mismos parámetros)
+    COMPLETED --> [*]
+```
+
+1. El SMTP cae: el writer lanza `MailException` y el chunk se reintenta con backoff.
+2. Si sigue caído al agotar `batch.mail-retry-limit`, esa partición queda `FAILED`, y con ella el job.
+3. `POST /api/jobs/{id}/restart` relanza la **misma** instancia con los mismos parámetros (incluido `documentType`).
+   Spring Batch salta las particiones `COMPLETED` y retoma las otras **desde su último chunk confirmado**.
+
+**Semántica de entrega: al menos una vez.** Si el SMTP aceptó algunos correos de un chunk y luego falló, al
+reintentar ese chunk se reenvían. Los duplicados quedan acotados a un chunk por partición. La prueba
+`failsWhenSmtpIsDownAndRestartResumesPendingPartitions` reproduce este escenario.
+
+## 7. El documento adjunto
+
+`DocumentGenerator` es el mismo de la arquitectura de eventos (`ContentGeneratorImpl` de generator-service) y del
+notification-service de Spring Cloud: un PDF 1.4 de una página escrito a mano, sin librerías, con el id del
+documento, el correo del cliente, la fecha y el `run.id`. Así las tres arquitecturas hacen el mismo trabajo por
+notificación, y lo que cambia es dónde ocurre:
+
+| Arquitectura | Dónde se genera el PDF |
+|---|---|
+| Eventos | generator-service, un microservicio aparte comunicado por Kafka |
+| Spring Cloud | notification-service, dentro de la petición HTTP |
+| **Spring Batch** | `DocumentGenerationProcessor`, dentro del chunk, antes del envío |
+
+El adjunto se envía con `Content-Transfer-Encoding: base64` forzado. El PDF es ASCII puro, y si viajara como texto
+el SMTP convertiría los saltos de línea a CRLF y descuadraría su tabla `xref`: llegaría corrupto. La prueba
+`generatesPdfAndSendsItAsAttachment` verifica que cada PDF llegue íntegro.
