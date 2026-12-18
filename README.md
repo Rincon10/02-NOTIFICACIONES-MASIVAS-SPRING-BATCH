@@ -19,7 +19,7 @@ Ahora es independiente: lee los clientes de PostgreSQL y envía por SMTP directa
 ```
 POST /api/jobs/notifications ──► notificationJob (asíncrono, responde 202)
                                    └─ notificationManagerStep  (particionado local, gridSize particiones)
-                                        ├─ worker:partition0  ids [a..b]  JdbcPagingItemReader → processor → writer SMTP
+                                        ├─ worker:partition0  ids [a..b]  reader → processor (correo) → processor (PDF) → writer SMTP
                                         ├─ worker:partition1  ids [b+1..c]
                                         └─ ...                (hilos del pool partitionTaskExecutor)
 ```
@@ -27,7 +27,8 @@ POST /api/jobs/notifications ──► notificationJob (asíncrono, responde 202
 | Aspecto | Implementación |
 |---|---|
 | Lectura | `JdbcPagingItemReader` paginado por `id`, con un rango por partición |
-| Procesamiento | Arma el correo. Las direcciones inválidas se **filtran** (`filterCount`) y no hacen fallar el lote |
+| Procesamiento | Dos processors encadenados: el primero arma el correo y **filtra** las direcciones inválidas (`filterCount`) sin hacer fallar el lote; el segundo **genera el PDF** (igual que la arquitectura de eventos) |
+| Documento | PDF por defecto (`documentType`: `PDF`, `HTML` o `NONE`), adjunto en base64 |
 | Escritura | Un `send(MimeMessage...)` por chunk, es decir, **una conexión SMTP por chunk** |
 | Transaccionalidad | Un commit de metadatos por chunk (`BATCH_STEP_EXECUTION`) |
 | Fallos transitorios | Reintento del chunk (`BATCH_MAIL_RETRY_LIMIT`, backoff exponencial de 0,5 s a 5 s) |
@@ -35,6 +36,9 @@ POST /api/jobs/notifications ──► notificationJob (asíncrono, responde 202
 | Semántica de entrega | **Al menos una vez**: si un chunk falla a mitad de envío, al reintentarlo se reenvían sus correos ya aceptados (duplicados acotados a un chunk por partición) |
 | Escalado vertical | `gridSize` particiones en paralelo, con `BATCH_MAX_THREADS` como techo |
 | Escalado horizontal | Varias instancias se reparten el rango de ids con `shardIndex`/`shardCount` (sharding estático sobre la misma BD). El particionado remoto (manager/worker por mensajería) sería el paso siguiente |
+
+Explicación detallada del partitioner, de cada bean del job y del flujo completo:
+[docs/ESTRUCTURA-Y-FLUJO.md](docs/ESTRUCTURA-Y-FLUJO.md).
 
 ## Ejecución
 
@@ -62,10 +66,10 @@ SPRING_PROFILES_ACTIVE=h2 MAIL_HOST=localhost MAIL_PORT=1025 java -jar target/ba
 |---|---|---|
 | `POST` | `/api/clients/seed?count=N[&domain=mailpit.test][&reset=true]` | Genera N clientes sintéticos con correo único |
 | `GET` | `/api/clients/count` | Total de clientes |
-| `POST` | `/api/jobs/notifications` | Lanza el job. Cuerpo opcional: `{"gridSize":4,"minId":1,"maxId":20000,"shardIndex":0,"shardCount":3}` |
+| `POST` | `/api/jobs/notifications` | Lanza el job. Cuerpo opcional: `{"gridSize":4,"minId":1,"maxId":20000,"shardIndex":0,"shardCount":3,"documentType":"PDF"}` |
 | `GET` | `/api/jobs/{id}` | Estado agregado de todas las particiones |
 | `POST` | `/api/jobs/{id}/restart` | Reinicia una ejecución `FAILED` o `STOPPED` |
-| `GET` | `/actuator/metrics`, `/actuator/prometheus` | Métricas de Spring Batch (`spring.batch.*`) |
+| `GET` | `/actuator/metrics`, `/actuator/prometheus` | Métricas de Spring Batch (`spring.batch.*`) y `notifications.document.generate` |
 
 `202 Accepted` solo significa que el job se aceptó. La entrega se mide con `writeCount` y con el conteo de Mailpit.
 
@@ -80,6 +84,7 @@ SPRING_PROFILES_ACTIVE=h2 MAIL_HOST=localhost MAIL_PORT=1025 java -jar target/ba
 | `BATCH_MAX_THREADS` | `8` | Hilos para particiones |
 | `BATCH_GRID_SIZE` | `4` | Particiones por defecto |
 | `BATCH_MAIL_RETRY_LIMIT` | `3` | Reintentos por chunk |
+| `BATCH_DOCUMENT_TYPE` | `PDF` | Documento adjunto por defecto: `PDF`, `HTML` o `NONE` |
 | `MAIL_HOST` `MAIL_PORT` | `localhost` `1025` | Servidor SMTP (Mailpit) |
 | `MAIL_SMTP_AUTH` `MAIL_SMTP_STARTTLS_ENABLE` `MAIL_USERNAME` `MAIL_PASSWORD` | `false` `false` | Para un SMTP real (Gmail) |
 | `MAIL_FROM` `MAIL_SUBJECT` | | Remitente y asunto |
@@ -89,10 +94,11 @@ SPRING_PROFILES_ACTIVE=h2 MAIL_HOST=localhost MAIL_PORT=1025 java -jar target/ba
 `mvn -B test` (desde `batch-service/`) usa H2 y un SMTP en memoria (GreenMail), así que no necesita Docker. Incluye:
 - envío de un correo por cliente repartido en 4 particiones;
 - sharding entre dos ejecuciones sin solapamiento;
-- **recuperación**: con el SMTP caído el job queda `FAILED`; al levantarlo, el reinicio completa los correos pendientes.
+- **recuperación**: con el SMTP caído el job queda `FAILED`; al levantarlo, el reinicio completa los correos pendientes;
+- PDF generado y adjunto a cada correo, con verificación de integridad (tabla `xref`); `NONE` sin adjunto; tipo inválido rechazado.
 
 ## Benchmark y despliegue
 
 - Protocolo comparativo de las tres alternativas: `docs/BENCHMARK-COMPARATIVO.md` en el repositorio de Spring Cloud.
-- Script: `./scripts/benchmark.sh <volumen> <gridSize> [repetición]`.
+- Script: `./scripts/benchmark.sh <volumen> <gridSize> [repetición]` (`DOCUMENT_TYPE=NONE` para medir sin PDF).
 - Azure Container Apps: [docs/DESPLIEGUE-AZURE.md](docs/DESPLIEGUE-AZURE.md).

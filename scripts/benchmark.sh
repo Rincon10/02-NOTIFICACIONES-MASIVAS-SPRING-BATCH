@@ -26,7 +26,7 @@ curl -sf -X POST "$BATCH_URL/api/clients/seed?count=$VOLUME" >/dev/null
 
 T0=$(now_ms)
 EXEC=$(curl -sf -X POST "$BATCH_URL/api/jobs/notifications" -H 'Content-Type: application/json' \
-  -d "{\"gridSize\":$GRID}" | json "['executionId']")
+  -d "{\"gridSize\":$GRID,\"documentType\":\"${DOCUMENT_TYPE:-PDF}\"}" | json "['executionId']")
 
 while :; do
   S=$(curl -sf "$BATCH_URL/api/jobs/$EXEC")

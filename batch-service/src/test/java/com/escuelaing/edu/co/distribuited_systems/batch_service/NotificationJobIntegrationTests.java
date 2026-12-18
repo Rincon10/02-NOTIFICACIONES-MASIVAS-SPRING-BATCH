@@ -7,7 +7,10 @@ import com.escuelaing.edu.co.distribuited_systems.batch_service.service.Notifica
 import com.icegreen.greenmail.configuration.GreenMailConfiguration;
 import com.icegreen.greenmail.junit5.GreenMailExtension;
 import com.icegreen.greenmail.util.ServerSetup;
+import jakarta.mail.BodyPart;
+import jakarta.mail.Part;
 import jakarta.mail.internet.MimeMessage;
+import jakarta.mail.internet.MimeMultipart;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,6 +21,7 @@ import org.springframework.test.context.DynamicPropertySource;
 
 import java.io.IOException;
 import java.net.ServerSocket;
+import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.Arrays;
@@ -25,6 +29,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 /**
  * Pruebas de punta a punta del job sobre H2 y un SMTP en memoria (GreenMail): no requieren
@@ -95,6 +100,58 @@ class NotificationJobIntegrationTests {
         assertThat(restarted.status()).isEqualTo("COMPLETED");
         assertThat(restarted.writeCount()).isEqualTo(40);
         assertThat(recipients()).hasSize(40);
+    }
+
+    @Test
+    void generatesPdfAndSendsItAsAttachment() throws Exception {
+        seedService.seed(25, "mailpit.test", true);
+
+        JobStatusResponse status = awaitEnd(jobService.launch(new JobLaunchRequest(null, null, 2, null, null, "PDF")));
+
+        assertThat(status.status()).isEqualTo("COMPLETED");
+        assertThat(status.parameters()).containsEntry("documentType", "PDF");
+        MimeMessage[] messages = greenMail.getReceivedMessages();
+        assertThat(messages).hasSize(25);
+        for (MimeMessage message : messages) {
+            BodyPart attachment = attachmentOf(message);
+            assertThat(attachment.getFileName()).matches("document-[0-9a-f-]{36}\\.pdf");
+            String pdf = new String(attachment.getInputStream().readAllBytes(), StandardCharsets.ISO_8859_1);
+            // Los offsets de la tabla xref deben apuntar al objeto exacto: prueba que el PDF llego intacto.
+            int xref = Integer.parseInt(pdf.substring(pdf.indexOf("startxref\n") + 10, pdf.indexOf("\n%%EOF")));
+            assertThat(pdf.substring(xref)).startsWith("xref\n");
+            assertThat(pdf).startsWith("%PDF-1.4")
+                    .contains("Customer ID: " + message.getAllRecipients()[0].toString());
+        }
+    }
+
+    @Test
+    void noneSendsEmailsWithoutAttachment() throws Exception {
+        seedService.seed(10, "mailpit.test", true);
+
+        JobStatusResponse status = awaitEnd(jobService.launch(new JobLaunchRequest(null, null, 1, null, null, "NONE")));
+
+        assertThat(status.status()).isEqualTo("COMPLETED");
+        assertThat(greenMail.getReceivedMessages()).hasSize(10)
+                .allSatisfy(m -> assertThat(m.getContent()).isInstanceOf(String.class));
+    }
+
+    @Test
+    void rejectsUnsupportedDocumentType() {
+        seedService.seed(5, "mailpit.test", true);
+
+        assertThatThrownBy(() -> jobService.launch(new JobLaunchRequest(null, null, 1, null, null, "XLSX")))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    private static BodyPart attachmentOf(MimeMessage message) throws Exception {
+        MimeMultipart multipart = (MimeMultipart) message.getContent();
+        for (int i = 0; i < multipart.getCount(); i++) {
+            BodyPart part = multipart.getBodyPart(i);
+            if (Part.ATTACHMENT.equalsIgnoreCase(part.getDisposition())) {
+                return part;
+            }
+        }
+        throw new AssertionError("El correo no trae adjunto");
     }
 
     private JobStatusResponse awaitEnd(JobStatusResponse launched) throws InterruptedException {

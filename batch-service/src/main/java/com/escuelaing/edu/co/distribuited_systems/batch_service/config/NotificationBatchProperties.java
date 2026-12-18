@@ -11,6 +11,7 @@ public record NotificationBatchProperties(
         int maxThreads,
         int defaultGridSize,
         int mailRetryLimit,
+        String documentType,
         Mail mail) {
 
     public record Mail(String from, String subject) {
