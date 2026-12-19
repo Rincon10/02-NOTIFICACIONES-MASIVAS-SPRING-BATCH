@@ -240,6 +240,9 @@ cada petición a una instancia concreta, algo que el balanceo de réplicas de un
 
 ### Limitaciones del sharding (declararlas en la comparación)
 
+Detalle completo, incluida la caída de una instancia a mitad del job: [LIMITACIONES-ESCALADO.md](LIMITACIONES-ESCALADO.md).
+
+
 - **Coordinación externa:** alguien debe lanzar cada shard y consolidar los resultados (`GET /api/jobs/{id}` en cada
   instancia).
 - **Reparto estático:** si una instancia muere, su porción queda pendiente hasta que alguien la reinicie; las demás

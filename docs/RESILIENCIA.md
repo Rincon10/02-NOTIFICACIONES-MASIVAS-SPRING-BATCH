@@ -103,6 +103,8 @@ con un SMTP que falla a propósito: [`evidencias/reintentos/`](evidencias/reinte
 [`tras-refactor-2026-12-19/`](evidencias/reintentos/tras-refactor-2026-12-19/).
 
 ## Limitaciones (declararlas)
+Detalle de qué pasa al subir réplicas, si la instancia muere a mitad del job y cómo recuperarlo: [LIMITACIONES-ESCALADO.md](LIMITACIONES-ESCALADO.md).
+
 - **Al menos una vez.** Si el SMTP aceptó parte de un chunk y después falló, el reintento reenvía esos correos. Los
   duplicados quedan acotados a un chunk por partición. En esta prueba no hubo, porque el SMTP rechazaba la conexión
   antes de aceptar ningún correo.
