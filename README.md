@@ -26,9 +26,8 @@ no hay gateway, registro de servicios ni bróker.
 
 ![Flujo del job: lectura, procesamiento, generación del documento, envío y commit por chunk](docs/01-Flujo-proceso.png)
 
-> En el código, el PDF se genera en el segundo processor (`DocumentGenerationProcessor`), antes del writer, y el
-> writer solo envía. Como dice la nota del diagrama, el rollback de un chunk no deshace un correo ya enviado: por eso
-> la entrega es *al menos una vez* (ver la tabla y [docs/RESILIENCIA.md](docs/RESILIENCIA.md)).
+Fuente editable de todos los diagramas (contexto, contenedores, componentes, flujo y trazabilidad):
+[docs/diagramas/Arquitectura_SpringBatch_C4_y_Flujos.drawio](docs/diagramas/Arquitectura_SpringBatch_C4_y_Flujos.drawio).
 
 
 ```

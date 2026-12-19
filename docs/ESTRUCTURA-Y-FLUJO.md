@@ -5,6 +5,8 @@ que el correo con el PDF llega a Mailpit. Los diagramas usan Mermaid (GitHub los
 
 ## 1. Estructura del código
 
+![Componentes de batch-service (C4)](03-componentes.png)
+
 ```
 batch-service/src/main/java/.../batch_service/
 ├── BatchServiceApplication.java        arranque (Spring Boot + @ConfigurationPropertiesScan)
@@ -42,7 +44,7 @@ Hay dos grupos de tablas en la base de datos (PostgreSQL, o H2 en pruebas):
 
 ## 2. Flujo completo
 
-Vista general del procesamiento por chunks (el detalle por componente está en el diagrama de secuencia):
+Vista general: lanzamiento, particionado, chunk, reintento y reinicio (el detalle por componente está en el diagrama de secuencia):
 
 ![Flujo del job por chunks](01-Flujo-proceso.png)
 
