@@ -14,7 +14,21 @@ Antes era el módulo `05-batch-service` del repositorio de Spring Cloud y enviab
 Ahora es independiente: lee los clientes de PostgreSQL y envía por SMTP directamente a
 [Mailpit](https://mailpit.axllent.org/), el mismo servidor de pruebas que usan las otras dos alternativas.
 
+## Vista de contenedores
+
+![Vista de contenedores (C4): una aplicación Spring Boot + Spring Batch, la base de datos y el SMTP externo](docs/02-vista-contenedores.png)
+
+Un solo contenedor de aplicación (API REST + job) lee los clientes y guarda los metadatos de ejecución en
+PostgreSQL (H2 en pruebas), y envía por SMTP a Mailpit. Es la diferencia de fondo con las otras dos alternativas:
+no hay gateway, registro de servicios ni bróker.
+
 ## Diseño del job
+
+![Flujo del job: lectura, procesamiento, generación del documento, envío y commit por chunk](docs/01-Flujo-proceso.png)
+
+Fuente editable de todos los diagramas (contexto, contenedores, componentes, flujo y trazabilidad):
+[docs/diagramas/Arquitectura_SpringBatch_C4_y_Flujos.drawio](docs/diagramas/Arquitectura_SpringBatch_C4_y_Flujos.drawio).
+
 
 ```
 POST /api/jobs/notifications ──► notificationJob (asíncrono, responde 202)
