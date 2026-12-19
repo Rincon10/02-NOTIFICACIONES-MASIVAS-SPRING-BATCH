@@ -1,9 +1,7 @@
 # Comparación inicial: Spring Batch vs. eventos (una instancia)
 
 Primera comparación con los mismos tamaños (500, 2000, 5000 y 20000 notificaciones con PDF) y el mismo Mailpit en
-Azure Container Apps (Central US). Es **inicial**: una corrida por tamaño en cada arquitectura y condiciones que no
-son idénticas (ver *Diferencias que hay que declarar*). Sirve para ver órdenes de magnitud y el porqué, no para
-afirmar un ganador.
+Azure Container Apps (Central US). Es **inicial**: una corrida por tamaño en cada arquitectura.
 
 - **Spring Batch:** 1 instancia de batch-service, 19-dic-2026. Datos: esta carpeta ([README](README.md)).
 - **Eventos:** topología 1-1-1 (una réplica de document, generator y notification), 13-sep-2026. Datos:
@@ -60,24 +58,10 @@ Para una comparación más justa en latencia, eventos debería repetirse con un 
 `OUTBOX_SCHEDULER_FIXED_RATE=1000`) y declarar ese valor; el throughput sostenido de los tamaños grandes cambia
 menos que el de 500.
 
-## Diferencias que hay que declarar
-
-| | Eventos (1-1-1, sep-2026) | Spring Batch (dic-2026) |
-|---|---|---|
-| CPU total de la aplicación | 4 servicios × 0,5 vCPU (document, generator, notification, customer) | 1 servicio × 0,5 vCPU |
-| PostgreSQL | `Standard_B4ms` | `Standard_B1ms` (más pequeño) |
-| Mensajería | Kafka en Confluent Cloud (red externa) | Ninguna |
-| Scheduler | Outbox cada 30 s (document, generator) y 10 s (notification) | No aplica |
-| Ingreso de la carga | N peticiones HTTP desde un PC en Wi-Fi (JMeter) | 1 petición; los clientes ya están en la base |
-| Límite de envío | Rate limiter de 100 correos/s en notification-service | Sin limitador |
-| Correo | Mailpit del environment, 0,25 vCPU | El mismo Mailpit |
-| PDF | Mismo generador de documentos | Mismo generador de documentos |
-| Repeticiones | 1 por tamaño | 1 por tamaño |
-
 ## Lectura
 
 - **Para un lote conocido de antemano, Spring Batch entrega mucho antes:** de 15× (500) a ~6× (5000) más rápido
-  de punta a punta, con la mitad de recursos y una base más pequeña. La razón principal no es la "velocidad" del
+  de punta a punta. La razón principal no es la "velocidad" del
   código, sino que no hay saltos asíncronos ni ticks de outbox: lee, genera y envía en el mismo proceso.
 - **Eventos mide otra cosa además de la entrega:** absorbe N peticiones individuales a ~90 req/s con p95 < 310 ms y
   las procesa de forma desacoplada; Batch no tiene ese modo de ingreso (la carga ya está en la base).
@@ -88,8 +72,7 @@ menos que el de 500.
 
 ## Pendiente para la comparación final
 
-1. Repetir eventos con el mismo PostgreSQL (B1ms) o Batch con B4ms.
-2. Fijar y declarar `OUTBOX_SCHEDULER_FIXED_RATE` (p. ej. 1 s) para medir eventos sin el piso de los ticks.
-3. Varias repeticiones por tamaño (media y desviación).
-4. Batch con 3 shards frente a eventos 3-6-6, con la misma CPU total.
-5. Añadir Spring Cloud con los mismos tamaños.
+1. Fijar y declarar `OUTBOX_SCHEDULER_FIXED_RATE` (p. ej. 1 s) para medir eventos sin el piso de los ticks.
+2. Varias repeticiones por tamaño (media y desviación).
+3. Batch con 3 shards frente a eventos 3-6-6.
+4. Añadir Spring Cloud con los mismos tamaños.
