@@ -1,0 +1,2 @@
+2026-12-19T18:29:35Z lanzamiento job 2
+2026-12-19T18:29:39Z job 2 terminado (visto por sondeo cada 2 s)

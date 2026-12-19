@@ -1,0 +1,5 @@
+PS C:\proyectos\02-NOTIFICACIONES-MASIVAS-SPRING-BATCH> az postgres flexible-server db create --resource-group dns-student-rg --server-name dns-student-pg --name notifications -o table
+WARNING: Creating database with utf8 charset and en_US.utf8 collation
+Charset    Collation    Name           ResourceGroup
+---------  -----------  -------------  ---------------
+UTF8       en_US.utf8   notifications  dns-student-rg

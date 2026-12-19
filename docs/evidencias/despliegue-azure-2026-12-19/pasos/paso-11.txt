@@ -1,0 +1,9 @@
+PS C:\proyectos\02-NOTIFICACIONES-MASIVAS-SPRING-BATCH> az containerapp create --resource-group dns-student-rg --name batch-service --environment dns-student-env --image dnsstudentacr.azurecr.io/batch-service-batch:1.0 --registry-server dnsstudentacr.azurecr.io --cpu 0.5 --memory 1.0Gi --target-port 8081 --ingress external --min-replicas 1 --max-replicas 1 --secrets db-password=<clave-postgres> --env-vars DB_HOST=dns-student-pg.postgres.database.azure.com DB_PORT=5432 DB_NAME=notifications DB_USER=dnsadmin DB_PASSWORD=secretref:db-password DB_EXTRA_PARAMS=?sslmode=require DB_POOL_SIZE=20 MAIL_HOST=mailpit MAIL_PORT=1025 MAIL_SMTP_AUTH=false MAIL_SMTP_STARTTLS_ENABLE=false MAIL_FROM=no-reply@notificaciones.local BATCH_GRID_SIZE=4 BATCH_MAX_THREADS=8 BATCH_CHUNK_SIZE=100 BATCH_MAIL_RETRY_LIMIT=3 BATCH_DOCUMENT_TYPE=PDF --query {app:name, estado:properties.provisioningState, url:properties.configuration.ingress.fqdn, imagen:properties.template.containers[0].image} -o table
+WARNING: No credential was provided to access Azure Container Registry. Trying to look up credentials...
+WARNING: Adding registry password as a secret with name "dnsstudentacrazurecrio-dnsstudentacr"
+WARNING: 
+Container app created. Access your app at https://batch-service.redbush-a66713c9.centralus.azurecontainerapps.io/
+
+App            Estado     Url                                                             Imagen
+-------------  ---------  --------------------------------------------------------------  ------------------------------------------------
+batch-service  Succeeded  batch-service.redbush-a66713c9.centralus.azurecontainerapps.io  dnsstudentacr.azurecr.io/batch-service-batch:1.0

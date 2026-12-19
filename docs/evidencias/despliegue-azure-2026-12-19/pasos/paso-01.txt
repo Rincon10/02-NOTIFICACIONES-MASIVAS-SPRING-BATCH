@@ -1,0 +1,4 @@
+PS C:\proyectos\02-NOTIFICACIONES-MASIVAS-SPRING-BATCH> az account show --query {suscripcion:name, usuario:user.name, estado:state} -o table
+Suscripcion         Usuario                              Estado
+------------------  -----------------------------------  --------
+Azure for Students  <cuenta>@mail.escuelaing.edu.co  Enabled

@@ -1,0 +1,182 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-12-19T00:00:00.000Z",
+  "__export_source": "insomnia.desktop.app:v2023.5.8",
+  "resources": [
+    {
+      "_id": "wrk_batch_config",
+      "_type": "workspace",
+      "parentId": null,
+      "name": "01 - Spring Batch - Configuracion",
+      "description": "Importar primero. Verifica el servicio y siembra los clientes del tamano a probar (500, 2000, 5000, 20000).",
+      "scope": "collection"
+    },
+    {
+      "_id": "env_wrk_batch_config",
+      "_type": "environment",
+      "parentId": "wrk_batch_config",
+      "name": "Base Environment",
+      "data": {},
+      "isPrivate": false
+    },
+    {
+      "_id": "env_wrk_batch_config_azure",
+      "_type": "environment",
+      "parentId": "env_wrk_batch_config",
+      "name": "Azure (batch-service)",
+      "data": {
+        "base_url": "https://batch-service.redbush-a66713c9.centralus.azurecontainerapps.io",
+        "mailpit_url": "https://mailpit.redbush-a66713c9.centralus.azurecontainerapps.io",
+        "gridSize": 4,
+        "documentType": "PDF"
+      },
+      "color": "#2b6cb0",
+      "isPrivate": false
+    },
+    {
+      "_id": "fld_cfg_1",
+      "_type": "request_group",
+      "parentId": "wrk_batch_config",
+      "name": "1. Verificar",
+      "description": "",
+      "metaSortKey": -300
+    },
+    {
+      "_id": "req_cfg_health",
+      "_type": "request",
+      "parentId": "fld_cfg_1",
+      "name": "Salud de batch-service",
+      "method": "GET",
+      "url": "{{ _.base_url }}/actuator/health",
+      "description": "Debe responder status UP.",
+      "metaSortKey": -300,
+      "headers": [],
+      "body": {},
+      "parameters": [],
+      "authentication": {},
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_id": "req_cfg_count",
+      "_type": "request",
+      "parentId": "fld_cfg_1",
+      "name": "Clientes sembrados",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/clients/count",
+      "description": "Cuantos clientes hay en la tabla client.",
+      "metaSortKey": -200,
+      "headers": [],
+      "body": {},
+      "parameters": [],
+      "authentication": {},
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_id": "req_cfg_mp",
+      "_type": "request",
+      "parentId": "fld_cfg_1",
+      "name": "Mailpit - info",
+      "method": "GET",
+      "url": "{{ _.mailpit_url }}/api/v1/info",
+      "description": "Messages = correos guardados.",
+      "metaSortKey": -100,
+      "headers": [],
+      "body": {},
+      "parameters": [],
+      "authentication": {},
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_id": "fld_cfg_2",
+      "_type": "request_group",
+      "parentId": "wrk_batch_config",
+      "name": "2. Sembrar clientes (uno por prueba)",
+      "description": "Ejecutar SOLO el del tamano que se va a probar: reset=true borra los anteriores.",
+      "metaSortKey": -200
+    },
+    {
+      "_id": "req_cfg_seed_500",
+      "_type": "request",
+      "parentId": "fld_cfg_2",
+      "name": "Sembrar 500 clientes",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/clients/seed?count=500&reset=true",
+      "description": "Inserta 500 clientes sinteticos (cliente1..cliente500@mailpit.test).",
+      "metaSortKey": -400,
+      "headers": [],
+      "body": {},
+      "parameters": [],
+      "authentication": {},
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_id": "req_cfg_seed_2000",
+      "_type": "request",
+      "parentId": "fld_cfg_2",
+      "name": "Sembrar 2000 clientes",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/clients/seed?count=2000&reset=true",
+      "description": "Inserta 2000 clientes sinteticos (cliente1..cliente2000@mailpit.test).",
+      "metaSortKey": -300,
+      "headers": [],
+      "body": {},
+      "parameters": [],
+      "authentication": {},
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_id": "req_cfg_seed_5000",
+      "_type": "request",
+      "parentId": "fld_cfg_2",
+      "name": "Sembrar 5000 clientes",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/clients/seed?count=5000&reset=true",
+      "description": "Inserta 5000 clientes sinteticos (cliente1..cliente5000@mailpit.test).",
+      "metaSortKey": -200,
+      "headers": [],
+      "body": {},
+      "parameters": [],
+      "authentication": {},
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_id": "req_cfg_seed_20000",
+      "_type": "request",
+      "parentId": "fld_cfg_2",
+      "name": "Sembrar 20000 clientes",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/clients/seed?count=20000&reset=true",
+      "description": "Inserta 20000 clientes sinteticos (cliente1..cliente20000@mailpit.test).",
+      "metaSortKey": -100,
+      "headers": [],
+      "body": {},
+      "parameters": [],
+      "authentication": {},
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_id": "fld_cfg_3",
+      "_type": "request_group",
+      "parentId": "wrk_batch_config",
+      "name": "3. Preparar Mailpit",
+      "description": "",
+      "metaSortKey": -100
+    },
+    {
+      "_id": "req_cfg_mpdel",
+      "_type": "request",
+      "parentId": "fld_cfg_3",
+      "name": "Vaciar Mailpit",
+      "method": "DELETE",
+      "url": "{{ _.mailpit_url }}/api/v1/messages",
+      "description": "Deja Mailpit en cero antes de cada prueba para que el conteo sea solo de esa prueba.",
+      "metaSortKey": -100,
+      "headers": [],
+      "body": {},
+      "parameters": [],
+      "authentication": {},
+      "settingFollowRedirects": "global"
+    }
+  ]
+}

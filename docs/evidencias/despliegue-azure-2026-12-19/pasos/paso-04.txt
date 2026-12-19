@@ -1,0 +1,7 @@
+PS C:\proyectos\02-NOTIFICACIONES-MASIVAS-SPRING-BATCH> az postgres flexible-server db list --resource-group dns-student-rg --server-name dns-student-pg --query [].{base:name, charset:charset} -o table
+Base               Charset
+-----------------  ---------
+azure_maintenance  UTF8
+postgres           UTF8
+azure_sys          UTF8
+notifications      UTF8

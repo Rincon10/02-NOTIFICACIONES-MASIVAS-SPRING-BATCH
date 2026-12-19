@@ -1,0 +1,342 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-12-19T00:00:00.000Z",
+  "__export_source": "insomnia.desktop.app:v2023.5.8",
+  "resources": [
+    {
+      "_id": "wrk_batch_pruebas",
+      "_type": "workspace",
+      "parentId": null,
+      "name": "02 - Spring Batch - Pruebas por tamano",
+      "description": "Importar despues de 01. Por cada tamano: (1) sembrar y vaciar Mailpit con la coleccion 01, (2) Lanzar job, (3) Estado hasta COMPLETED, (4) Contar correos.",
+      "scope": "collection"
+    },
+    {
+      "_id": "env_wrk_batch_pruebas",
+      "_type": "environment",
+      "parentId": "wrk_batch_pruebas",
+      "name": "Base Environment",
+      "data": {},
+      "isPrivate": false
+    },
+    {
+      "_id": "env_wrk_batch_pruebas_azure",
+      "_type": "environment",
+      "parentId": "env_wrk_batch_pruebas",
+      "name": "Azure (batch-service)",
+      "data": {
+        "base_url": "https://batch-service.redbush-a66713c9.centralus.azurecontainerapps.io",
+        "mailpit_url": "https://mailpit.redbush-a66713c9.centralus.azurecontainerapps.io",
+        "gridSize": 4,
+        "documentType": "PDF"
+      },
+      "color": "#2b6cb0",
+      "isPrivate": false
+    },
+    {
+      "_id": "fld_p_500",
+      "_type": "request_group",
+      "parentId": "wrk_batch_pruebas",
+      "name": "01 - 500 notificaciones",
+      "description": "Antes: coleccion 01 > Sembrar 500 clientes y Vaciar Mailpit.",
+      "metaSortKey": -400
+    },
+    {
+      "_id": "req_launch_500",
+      "_type": "request",
+      "parentId": "fld_p_500",
+      "name": "1. Lanzar job (500)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/jobs/notifications",
+      "description": "Lanza el job asincrono. Responde STARTING con el executionId.",
+      "metaSortKey": -300,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"gridSize\": {{ _.gridSize }},\n  \"documentType\": \"{{ _.documentType }}\"\n}"
+      },
+      "parameters": [],
+      "authentication": {},
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_id": "req_status_500",
+      "_type": "request",
+      "parentId": "fld_p_500",
+      "name": "2. Estado del job (500)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/jobs/{% response 'body', 'req_launch_500', 'b64::JC5leGVjdXRpb25JZA==::46b', 'never', 60 %}",
+      "description": "Repetir hasta status COMPLETED. durationMs = tiempo del job medido por Spring Batch; emailsPerSecond = throughput.",
+      "metaSortKey": -200,
+      "headers": [],
+      "body": {},
+      "parameters": [],
+      "authentication": {},
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_id": "req_mp_500",
+      "_type": "request",
+      "parentId": "fld_p_500",
+      "name": "3. Correos en Mailpit (500)",
+      "method": "GET",
+      "url": "{{ _.mailpit_url }}/api/v1/messages?limit=1",
+      "description": "total debe ser 500: confirma la entrega final, no solo la aceptacion.",
+      "metaSortKey": -100,
+      "headers": [],
+      "body": {},
+      "parameters": [],
+      "authentication": {},
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_id": "req_restart_500",
+      "_type": "request",
+      "parentId": "fld_p_500",
+      "name": "4. Reiniciar si fallo (500)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/jobs/{% response 'body', 'req_launch_500', 'b64::JC5leGVjdXRpb25JZA==::46b', 'never', 60 %}/restart",
+      "description": "Solo si el estado quedo FAILED: reanuda desde el ultimo chunk confirmado.",
+      "metaSortKey": 0,
+      "headers": [],
+      "body": {},
+      "parameters": [],
+      "authentication": {},
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_id": "fld_p_2000",
+      "_type": "request_group",
+      "parentId": "wrk_batch_pruebas",
+      "name": "02 - 2000 notificaciones",
+      "description": "Antes: coleccion 01 > Sembrar 2000 clientes y Vaciar Mailpit.",
+      "metaSortKey": -300
+    },
+    {
+      "_id": "req_launch_2000",
+      "_type": "request",
+      "parentId": "fld_p_2000",
+      "name": "1. Lanzar job (2000)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/jobs/notifications",
+      "description": "Lanza el job asincrono. Responde STARTING con el executionId.",
+      "metaSortKey": -300,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"gridSize\": {{ _.gridSize }},\n  \"documentType\": \"{{ _.documentType }}\"\n}"
+      },
+      "parameters": [],
+      "authentication": {},
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_id": "req_status_2000",
+      "_type": "request",
+      "parentId": "fld_p_2000",
+      "name": "2. Estado del job (2000)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/jobs/{% response 'body', 'req_launch_2000', 'b64::JC5leGVjdXRpb25JZA==::46b', 'never', 60 %}",
+      "description": "Repetir hasta status COMPLETED. durationMs = tiempo del job medido por Spring Batch; emailsPerSecond = throughput.",
+      "metaSortKey": -200,
+      "headers": [],
+      "body": {},
+      "parameters": [],
+      "authentication": {},
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_id": "req_mp_2000",
+      "_type": "request",
+      "parentId": "fld_p_2000",
+      "name": "3. Correos en Mailpit (2000)",
+      "method": "GET",
+      "url": "{{ _.mailpit_url }}/api/v1/messages?limit=1",
+      "description": "total debe ser 2000: confirma la entrega final, no solo la aceptacion.",
+      "metaSortKey": -100,
+      "headers": [],
+      "body": {},
+      "parameters": [],
+      "authentication": {},
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_id": "req_restart_2000",
+      "_type": "request",
+      "parentId": "fld_p_2000",
+      "name": "4. Reiniciar si fallo (2000)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/jobs/{% response 'body', 'req_launch_2000', 'b64::JC5leGVjdXRpb25JZA==::46b', 'never', 60 %}/restart",
+      "description": "Solo si el estado quedo FAILED: reanuda desde el ultimo chunk confirmado.",
+      "metaSortKey": 0,
+      "headers": [],
+      "body": {},
+      "parameters": [],
+      "authentication": {},
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_id": "fld_p_5000",
+      "_type": "request_group",
+      "parentId": "wrk_batch_pruebas",
+      "name": "03 - 5000 notificaciones",
+      "description": "Antes: coleccion 01 > Sembrar 5000 clientes y Vaciar Mailpit.",
+      "metaSortKey": -200
+    },
+    {
+      "_id": "req_launch_5000",
+      "_type": "request",
+      "parentId": "fld_p_5000",
+      "name": "1. Lanzar job (5000)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/jobs/notifications",
+      "description": "Lanza el job asincrono. Responde STARTING con el executionId.",
+      "metaSortKey": -300,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"gridSize\": {{ _.gridSize }},\n  \"documentType\": \"{{ _.documentType }}\"\n}"
+      },
+      "parameters": [],
+      "authentication": {},
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_id": "req_status_5000",
+      "_type": "request",
+      "parentId": "fld_p_5000",
+      "name": "2. Estado del job (5000)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/jobs/{% response 'body', 'req_launch_5000', 'b64::JC5leGVjdXRpb25JZA==::46b', 'never', 60 %}",
+      "description": "Repetir hasta status COMPLETED. durationMs = tiempo del job medido por Spring Batch; emailsPerSecond = throughput.",
+      "metaSortKey": -200,
+      "headers": [],
+      "body": {},
+      "parameters": [],
+      "authentication": {},
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_id": "req_mp_5000",
+      "_type": "request",
+      "parentId": "fld_p_5000",
+      "name": "3. Correos en Mailpit (5000)",
+      "method": "GET",
+      "url": "{{ _.mailpit_url }}/api/v1/messages?limit=1",
+      "description": "total debe ser 5000: confirma la entrega final, no solo la aceptacion.",
+      "metaSortKey": -100,
+      "headers": [],
+      "body": {},
+      "parameters": [],
+      "authentication": {},
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_id": "req_restart_5000",
+      "_type": "request",
+      "parentId": "fld_p_5000",
+      "name": "4. Reiniciar si fallo (5000)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/jobs/{% response 'body', 'req_launch_5000', 'b64::JC5leGVjdXRpb25JZA==::46b', 'never', 60 %}/restart",
+      "description": "Solo si el estado quedo FAILED: reanuda desde el ultimo chunk confirmado.",
+      "metaSortKey": 0,
+      "headers": [],
+      "body": {},
+      "parameters": [],
+      "authentication": {},
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_id": "fld_p_20000",
+      "_type": "request_group",
+      "parentId": "wrk_batch_pruebas",
+      "name": "04 - 20000 notificaciones",
+      "description": "Antes: coleccion 01 > Sembrar 20000 clientes y Vaciar Mailpit.",
+      "metaSortKey": -100
+    },
+    {
+      "_id": "req_launch_20000",
+      "_type": "request",
+      "parentId": "fld_p_20000",
+      "name": "1. Lanzar job (20000)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/jobs/notifications",
+      "description": "Lanza el job asincrono. Responde STARTING con el executionId.",
+      "metaSortKey": -300,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"gridSize\": {{ _.gridSize }},\n  \"documentType\": \"{{ _.documentType }}\"\n}"
+      },
+      "parameters": [],
+      "authentication": {},
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_id": "req_status_20000",
+      "_type": "request",
+      "parentId": "fld_p_20000",
+      "name": "2. Estado del job (20000)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/jobs/{% response 'body', 'req_launch_20000', 'b64::JC5leGVjdXRpb25JZA==::46b', 'never', 60 %}",
+      "description": "Repetir hasta status COMPLETED. durationMs = tiempo del job medido por Spring Batch; emailsPerSecond = throughput.",
+      "metaSortKey": -200,
+      "headers": [],
+      "body": {},
+      "parameters": [],
+      "authentication": {},
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_id": "req_mp_20000",
+      "_type": "request",
+      "parentId": "fld_p_20000",
+      "name": "3. Correos en Mailpit (20000)",
+      "method": "GET",
+      "url": "{{ _.mailpit_url }}/api/v1/messages?limit=1",
+      "description": "total debe ser 20000: confirma la entrega final, no solo la aceptacion.",
+      "metaSortKey": -100,
+      "headers": [],
+      "body": {},
+      "parameters": [],
+      "authentication": {},
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_id": "req_restart_20000",
+      "_type": "request",
+      "parentId": "fld_p_20000",
+      "name": "4. Reiniciar si fallo (20000)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/jobs/{% response 'body', 'req_launch_20000', 'b64::JC5leGVjdXRpb25JZA==::46b', 'never', 60 %}/restart",
+      "description": "Solo si el estado quedo FAILED: reanuda desde el ultimo chunk confirmado.",
+      "metaSortKey": 0,
+      "headers": [],
+      "body": {},
+      "parameters": [],
+      "authentication": {},
+      "settingFollowRedirects": "global"
+    }
+  ]
+}

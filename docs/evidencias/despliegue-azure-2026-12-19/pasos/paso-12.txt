@@ -1,0 +1,2 @@
+PS C:\proyectos\02-NOTIFICACIONES-MASIVAS-SPRING-BATCH> curl -s https://batch-service.redbush-a66713c9.centralus.azurecontainerapps.io/actuator/health
+{"status":"UP","groups":["liveness","readiness"]}
