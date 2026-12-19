@@ -12,20 +12,29 @@ que funcionan.
 ## 1. Retry con backoff exponencial
 
 ### Configuración
-`batch-service/.../job/NotificationJobConfig.java`:
+La espera vive en su propia clase, `batch-service/.../job/retry/MailRetryBackOffPolicy.java`:
 
 ```java
-ExponentialBackOffPolicy backOff = new ExponentialBackOffPolicy();
-backOff.setInitialInterval(500);   // primera espera: 0,5 s
-backOff.setMultiplier(2.0);        // cada espera duplica la anterior: 0,5 s, 1 s, 2 s, 4 s...
-backOff.setMaxInterval(5000);      // nunca más de 5 s
+@Component
+public class MailRetryBackOffPolicy extends ExponentialBackOffPolicy {
+    public static final long INITIAL_INTERVAL_MS = 500;   // primera espera: 0,5 s
+    public static final double MULTIPLIER = 2.0;          // cada espera duplica la anterior: 0,5 s, 1 s, 2 s, 4 s...
+    public static final long MAX_INTERVAL_MS = 5000;      // nunca más de 5 s
+    ...
+}
+```
 
+`batch-service/.../job/NotificationJobConfig.java` la conecta al worker step:
+
+```java
 .faultTolerant()
 .retry(MailException.class)                  // solo se reintentan los errores de correo
 .retryLimit(properties.mailRetryLimit())     // 3 intentos en total (BATCH_MAIL_RETRY_LIMIT)
-.backOffPolicy(backOff)
+.backOffPolicy(backOffPolicy)                // MailRetryBackOffPolicy
 // sin .skip(): si se agotan los reintentos el step falla, no se descartan correos
 ```
+
+`MailRetryBackOffPolicyTests` verifica la secuencia de esperas: 0,5 s, 1 s, 2 s, 4 s, 5 s y 5 s.
 
 ### Qué pasa cuando el envío falla
 1. El writer intenta enviar el chunk por SMTP.
