@@ -1,0 +1,31 @@
+# Repeticion de las pruebas de reintento y reinicio con el job refactorizado (19-dic-2026)
+# Rama refactor/reader-processor-fuera-del-jobconfig: ClientRangeItemReader, NotificationItemProcessor,
+# SmtpEmailItemWriter y MailRetryBackOffPolicy como componentes separados del NotificationJobConfig.
+# Local: perfil h2, Mailpit simulado (valida cada PDF) y SMTP intermitente en :2525.
+# Estado de cada job segun GET /api/jobs/{id}.
+
+Prueba 1 - envio normal (200 clientes, gridSize 4, PDF), job 1:
+{"executionId":1,"status":"COMPLETED","partitions":4,"readCount":200,"writeCount":200,"filterCount":0,
+ "rollbackCount":0,"durationMs":1025,"emailsPerSecond":195.12}
+Mailpit: 200 mensajes, 200 destinatarios unicos, 200 PDF integros.
+SMTP: 4 conexiones, una por particion (cada particion fue un solo chunk de 50).
+
+Prueba 2 - el SMTP rechaza las 2 primeras conexiones (10 clientes, gridSize 1), job 2:
+{"executionId":2,"status":"COMPLETED","readCount":10,"writeCount":10,"rollbackCount":2,"durationMs":1678}
+SMTP: rechazo 11:11:52.275, rechazo 11:11:52.807 (+0,53 s), aceptada 11:11:53.828 (+1,02 s).
+Mailpit: 10 mensajes, 10 PDF integros.
+
+Prueba 3 - el SMTP rechaza 3 conexiones (= limite de reintentos), job 3:
+{"executionId":3,"status":"FAILED","readCount":10,"writeCount":0,"rollbackCount":4,"durationMs":1623}
+SMTP: rechazos 11:11:56.551, 11:11:57.072 (+0,52 s), 11:11:58.107 (+1,04 s).
+Mailpit tras el fallo: 0 mensajes (nada enviado a medias, nada perdido).
+
+Reinicio (POST /api/jobs/3/restart), ejecucion 4, mismos parametros:
+{"executionId":4,"status":"COMPLETED","readCount":10,"writeCount":10,"rollbackCount":0,"durationMs":76}
+SMTP: aceptada 11:11:58.604.
+Mailpit tras el reinicio: 10 mensajes, 10 PDF integros.
+
+Conclusion: el comportamiento es identico al de los escenarios A y B (carpeta superior), ejecutados antes del
+refactor: mismas esperas de backoff (0,5 s y 1 s), mismo FAILED sin perdidas y mismo reinicio completo.
+
+Pruebas automaticas en la misma rama: mvn -B package -> 9 pruebas, 0 fallos.

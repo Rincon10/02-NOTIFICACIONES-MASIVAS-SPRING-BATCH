@@ -1,7 +1,11 @@
-package com.escuelaing.edu.co.distribuited_systems.batch_service.job;
+package com.escuelaing.edu.co.distribuited_systems.batch_service.job.partition;
 
+import org.springframework.batch.core.configuration.annotation.StepScope;
 import org.springframework.batch.core.partition.support.Partitioner;
 import org.springframework.batch.item.ExecutionContext;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Component;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -11,7 +15,11 @@ import java.util.Map;
  * Cada sub-rango es una particion que procesa un hilo (o, en particionado remoto, otro nodo).
  * El gridSize se toma de los parametros del job, no del argumento del framework, para poder
  * variarlo por ejecucion durante el benchmark.
+ * <p>
+ * Es {@code @StepScope}: Spring lo crea al arrancar el manager step, cuando ya existen los parametros del job.
  */
+@Component
+@StepScope
 public class ClientIdRangePartitioner implements Partitioner {
 
     public static final String MIN_ID = "minId";
@@ -20,6 +28,13 @@ public class ClientIdRangePartitioner implements Partitioner {
     private final long minId;
     private final long maxId;
     private final int gridSize;
+
+    @Autowired
+    public ClientIdRangePartitioner(@Value("#{jobParameters['minId']}") Long minId,
+                                    @Value("#{jobParameters['maxId']}") Long maxId,
+                                    @Value("#{jobParameters['gridSize']}") Long gridSize) {
+        this(minId, maxId, gridSize.intValue());
+    }
 
     public ClientIdRangePartitioner(long minId, long maxId, int gridSize) {
         if (maxId < minId) {

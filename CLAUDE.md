@@ -9,12 +9,16 @@ Hermanos: `01-NOTIFICACIONES-MASIVAS-SPRING-CLOUD` (síncrona) y `DOCUMENT-NOTIF
 - Ejecutar sin Docker: `SPRING_PROFILES_ACTIVE=h2 java -jar target/batch-service-0.0.1-SNAPSHOT.jar` (necesita un SMTP en `MAIL_HOST:MAIL_PORT`).
 
 ## Piezas clave
-- `job/NotificationJobConfig`: job → manager step particionado → worker step chunk (reader JDBC paginado,
-  `CompositeItemProcessor` [ClientToEmailProcessor → DocumentGenerationProcessor], writer SMTP con PDF adjunto).
+- `job/NotificationJobConfig`: solo ensambla job → manager step particionado → worker step chunk. Las piezas son
+  componentes en subpaquetes: `reader/ClientRangeItemReader` (JDBC paginado), `processor/NotificationItemProcessor`
+  [ClientToEmailProcessor → DocumentGenerationProcessor], `writer/SmtpEmailItemWriter` (SMTP con PDF adjunto),
+  `retry/MailRetryBackOffPolicy` y `partition/ClientIdRangePartitioner`. No volver a definirlas dentro del JobConfig.
+- El reader conserva el nombre `clientReader`: es el prefijo de su estado en BATCH_STEP_EXECUTION_CONTEXT y el
+  reinicio de ejecuciones anteriores depende de él.
 - `document/DocumentGenerator`: mismo PDF que la arquitectura de eventos. Parámetro del job `documentType` (PDF|HTML|NONE).
   No quitar el base64 forzado del adjunto en `SmtpEmailItemWriter`: sin él el PDF llega corrupto.
 - Flujo y explicación de cada bean: `docs/ESTRUCTURA-Y-FLUJO.md`.
-- `job/ClientIdRangePartitioner`: divide [minId, maxId] en `gridSize` rangos (parámetros del job).
+- `job/partition/ClientIdRangePartitioner`: divide [minId, maxId] en `gridSize` rangos (parámetros del job).
 - `service/NotificationJobService`: lanzamiento asíncrono, estado agregado de las particiones, reinicio y sharding (`shardIndex`/`shardCount`).
 - Entrega al menos una vez: un reintento de chunk reenvía los correos de ese chunk. No se usa skip para fallos SMTP, a propósito.
 

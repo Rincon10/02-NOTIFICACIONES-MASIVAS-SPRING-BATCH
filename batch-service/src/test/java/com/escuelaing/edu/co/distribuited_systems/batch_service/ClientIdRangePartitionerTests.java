@@ -1,6 +1,6 @@
 package com.escuelaing.edu.co.distribuited_systems.batch_service;
 
-import com.escuelaing.edu.co.distribuited_systems.batch_service.job.ClientIdRangePartitioner;
+import com.escuelaing.edu.co.distribuited_systems.batch_service.job.partition.ClientIdRangePartitioner;
 import org.junit.jupiter.api.Test;
 import org.springframework.batch.item.ExecutionContext;
 

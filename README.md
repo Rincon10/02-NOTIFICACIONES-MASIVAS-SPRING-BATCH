@@ -40,12 +40,12 @@ POST /api/jobs/notifications ──► notificationJob (asíncrono, responde 202
 
 | Aspecto | Implementación |
 |---|---|
-| Lectura | `JdbcPagingItemReader` paginado por `id`, con un rango por partición |
-| Procesamiento | Dos processors encadenados: el primero arma el correo y **filtra** las direcciones inválidas (`filterCount`) sin hacer fallar el lote; el segundo **genera el PDF** (igual que la arquitectura de eventos) |
+| Lectura | `ClientRangeItemReader`: JDBC paginado por `id`, con un rango por partición |
+| Procesamiento | `NotificationItemProcessor` encadena dos processors: el primero arma el correo y **filtra** las direcciones inválidas (`filterCount`) sin hacer fallar el lote; el segundo **genera el PDF** (igual que la arquitectura de eventos) |
 | Documento | PDF por defecto (`documentType`: `PDF`, `HTML` o `NONE`), adjunto en base64 |
-| Escritura | Un `send(MimeMessage...)` por chunk, es decir, **una conexión SMTP por chunk** |
+| Escritura | `SmtpEmailItemWriter`: un `send(MimeMessage...)` por chunk, es decir, **una conexión SMTP por chunk** |
 | Transaccionalidad | Un commit de metadatos por chunk (`BATCH_STEP_EXECUTION`) |
-| Fallos transitorios | Reintento del chunk (`BATCH_MAIL_RETRY_LIMIT`, backoff exponencial de 0,5 s a 5 s) |
+| Fallos transitorios | Reintento del chunk (`BATCH_MAIL_RETRY_LIMIT`, backoff exponencial de 0,5 s a 5 s en `MailRetryBackOffPolicy`) |
 | Fallo persistente | El step queda `FAILED` (no se omiten correos) y `POST /api/jobs/{id}/restart` retoma solo las particiones pendientes desde el último chunk confirmado |
 | Semántica de entrega | **Al menos una vez**: si un chunk falla a mitad de envío, al reintentarlo se reenvían sus correos ya aceptados (duplicados acotados a un chunk por partición) |
 | Escalado vertical | `gridSize` particiones en paralelo, con `BATCH_MAX_THREADS` como techo |

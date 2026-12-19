@@ -1,5 +1,6 @@
-package com.escuelaing.edu.co.distribuited_systems.batch_service.job;
+package com.escuelaing.edu.co.distribuited_systems.batch_service.job.writer;
 
+import com.escuelaing.edu.co.distribuited_systems.batch_service.config.NotificationBatchProperties;
 import com.escuelaing.edu.co.distribuited_systems.batch_service.document.GeneratedDocument;
 import com.escuelaing.edu.co.distribuited_systems.batch_service.dto.EmailNotification;
 import jakarta.activation.DataHandler;
@@ -11,23 +12,31 @@ import jakarta.mail.util.ByteArrayDataSource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.batch.item.Chunk;
 import org.springframework.batch.item.ItemWriter;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.mail.MailPreparationException;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
+import org.springframework.stereotype.Component;
 
 /**
  * Envia todos los correos de un chunk usando una sola conexion SMTP
  * ({@link JavaMailSender#send(MimeMessage...)} reutiliza el transporte para el arreglo).
- * Si la notificacion trae documento (lo genera {@link DocumentGenerationProcessor}), va como adjunto.
+ * Si la notificacion trae documento (lo genera {@code DocumentGenerationProcessor}), va como adjunto.
  * <p>
  * Semantica de entrega: al menos una vez. Si el chunk falla a mitad de envio, Spring Batch
  * reintenta el chunk completo y los correos ya aceptados por el servidor se reenvian.
  */
 @Slf4j
+@Component
 public class SmtpEmailItemWriter implements ItemWriter<EmailNotification> {
 
     private final JavaMailSender mailSender;
     private final String from;
+
+    @Autowired
+    public SmtpEmailItemWriter(JavaMailSender mailSender, NotificationBatchProperties properties) {
+        this(mailSender, properties.mail().from());
+    }
 
     public SmtpEmailItemWriter(JavaMailSender mailSender, String from) {
         this.mailSender = mailSender;

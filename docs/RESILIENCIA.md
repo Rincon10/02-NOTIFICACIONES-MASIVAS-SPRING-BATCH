@@ -12,20 +12,29 @@ que funcionan.
 ## 1. Retry con backoff exponencial
 
 ### Configuración
-`batch-service/.../job/NotificationJobConfig.java`:
+La espera vive en su propia clase, `batch-service/.../job/retry/MailRetryBackOffPolicy.java`:
 
 ```java
-ExponentialBackOffPolicy backOff = new ExponentialBackOffPolicy();
-backOff.setInitialInterval(500);   // primera espera: 0,5 s
-backOff.setMultiplier(2.0);        // cada espera duplica la anterior: 0,5 s, 1 s, 2 s, 4 s...
-backOff.setMaxInterval(5000);      // nunca más de 5 s
+@Component
+public class MailRetryBackOffPolicy extends ExponentialBackOffPolicy {
+    public static final long INITIAL_INTERVAL_MS = 500;   // primera espera: 0,5 s
+    public static final double MULTIPLIER = 2.0;          // cada espera duplica la anterior: 0,5 s, 1 s, 2 s, 4 s...
+    public static final long MAX_INTERVAL_MS = 5000;      // nunca más de 5 s
+    ...
+}
+```
 
+`batch-service/.../job/NotificationJobConfig.java` la conecta al worker step:
+
+```java
 .faultTolerant()
 .retry(MailException.class)                  // solo se reintentan los errores de correo
 .retryLimit(properties.mailRetryLimit())     // 3 intentos en total (BATCH_MAIL_RETRY_LIMIT)
-.backOffPolicy(backOff)
+.backOffPolicy(backOffPolicy)                // MailRetryBackOffPolicy
 // sin .skip(): si se agotan los reintentos el step falla, no se descartan correos
 ```
+
+`MailRetryBackOffPolicyTests` verifica la secuencia de esperas: 0,5 s, 1 s, 2 s, 4 s, 5 s y 5 s.
 
 ### Qué pasa cuando el envío falla
 1. El writer intenta enviar el chunk por SMTP.
@@ -90,12 +99,23 @@ los **mismos parámetros**, y Spring Batch salta lo ya confirmado y procesa solo
 
 ## Archivos de evidencia (`docs/evidencias/reintentos/`)
 
+Hay dos ejecuciones. La primera (escenarios A y B) es anterior a separar el reader, los processors, el writer y el
+backoff del `NotificationJobConfig`. La segunda (`tras-refactor-2026-12-19/`) repite las pruebas con esa estructura y
+agrega un envío normal de 200 clientes en 4 particiones. Los resultados coinciden: mismas esperas de 0,5 s y 1 s,
+mismo `FAILED` sin pérdidas y mismo reinicio completo.
+
+
 | Archivo | Contenido |
 |---|---|
 | `A-smtp-intermitente.log` / `B-smtp-intermitente.log` | Cada conexión al SMTP con su hora: muestran el backoff y el reinicio |
 | `A-extracto-reintentos.txt` / `B-extracto-reintentos.txt` | Líneas clave de Spring Batch y Spring Retry de cada escenario |
 | `resultados-jobs.txt` | Estado de cada job (`GET /api/jobs/{id}`) y conteo de Mailpit |
 | `batch-service-escenarios-A-y-B.log` | Log completo de batch-service con DEBUG de reintentos (usuario y equipo anonimizados) |
+| `tras-refactor-2026-12-19/resultados.txt` | Segunda ejecución: estado de los 4 jobs, tiempos del SMTP y conteo de Mailpit |
+| `tras-refactor-2026-12-19/1-envio-normal-smtp.log` | Envío normal: 4 conexiones, una por partición |
+| `tras-refactor-2026-12-19/2-fallo-transitorio-smtp.log` | 2 rechazos y la conexión aceptada (+0,53 s y +1,02 s) |
+| `tras-refactor-2026-12-19/3-fallo-y-reinicio-smtp.log` | 3 rechazos (job `FAILED`) y la conexión del reinicio |
+| `tras-refactor-2026-12-19/batch-service.log` | Log del servicio de esa ejecución (usuario anonimizado) |
 
 ## Reproducir
 
