@@ -18,6 +18,10 @@ Hermanos: `01-NOTIFICACIONES-MASIVAS-SPRING-CLOUD` (síncrona) y `DOCUMENT-NOTIF
 - `service/NotificationJobService`: lanzamiento asíncrono, estado agregado de las particiones, reinicio y sharding (`shardIndex`/`shardCount`).
 - Entrega al menos una vez: un reintento de chunk reenvía los correos de ese chunk. No se usa skip para fallos SMTP, a propósito.
 
+## Resiliencia
+- Reintentos, backoff y reinicio explicados con evidencia en `docs/RESILIENCIA.md` (`docs/evidencias/reintentos/`,
+  herramientas en `scripts/resiliencia/`). Si cambias el retry o el backoff, actualiza ese documento.
+
 ## Benchmark
 - `docker compose up --build -d` y luego `./scripts/benchmark.sh <volumen> <gridSize> [rep]` (requiere python).
 - Mailpit: conteo con `GET :8025/api/v1/messages?limit=1` → `total`; vaciar con `DELETE /api/v1/messages`.

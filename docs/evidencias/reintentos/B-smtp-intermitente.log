@@ -1,0 +1,5 @@
+19:09:06.923  SMTP intermitente en :2525 -> 127.0.0.1:1025 (fallar-primeras=3, caida=-1..-1s)
+19:09:10.976  conexion 1 rechazada: 421 Service not available
+19:09:11.506  conexion 2 rechazada: 421 Service not available
+19:09:12.558  conexion 3 rechazada: 421 Service not available
+19:09:13.067  conexion 4 aceptada -> 127.0.0.1:1025
