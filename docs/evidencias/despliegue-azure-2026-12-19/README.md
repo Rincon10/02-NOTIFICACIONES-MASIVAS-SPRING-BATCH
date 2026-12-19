@@ -15,10 +15,17 @@ El job 1 incluye el arranque en frío del primer lanzamiento (conexiones y clase
 de Mailpit después de contarlos, por eso el job 2 se repitió para guardar la lista completa de mensajes y verificar
 cada PDF.
 
+![Job 2 en Azure: portal, log del contenedor y Mailpit](ejecucion-100-prueba-inicial.png)
+
+Job 2 en ejecución en Azure: a la izquierda, la app `batch-service` en el portal (en ejecución, Central US) y debajo el
+log del contenedor con las 4 particiones de `notificationWorkerStep` (2,1 a 2,3 s cada una) y el job `COMPLETED in 2s373ms`;
+a la derecha, Mailpit con los 100 correos con su factura adjunta.
+
 ## Archivos
 
 | Archivo | Contenido |
 |---|---|
+| `ejecucion-100-prueba-inicial.png` | Captura del job 2: portal de Azure, log del contenedor y Mailpit con los 100 correos |
 | `pasos/paso-NN.txt` | Salida completa de cada comando del despliegue, tal como la imprimió la terminal |
 | `capturas/paso-NN.png` | Captura de cada paso (las mismas del Word) |
 | `batch-service-console.log` | Log del contenedor descargado de Azure (`az containerapp logs show --type console`), sin editar: arranque, conexión a PostgreSQL y los dos jobs |

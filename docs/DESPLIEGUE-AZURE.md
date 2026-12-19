@@ -62,6 +62,10 @@ Valores reales (clave de la BD): `.env-cloud-real-batch`, fuera del repositorio.
    curl -s $M/api/v1/info                                       # Messages = 100
    ```
 
+Resultado en Azure (100 clientes, 4 particiones): job `COMPLETED` en 2,4 s y 100 correos con PDF en Mailpit.
+
+![Job de 100 notificaciones en Azure: portal, log del contenedor y Mailpit](evidencias/despliegue-azure-2026-12-19/ejecucion-100-prueba-inicial.png)
+
 ## Pruebas por tamaño (Insomnia)
 
 Mismos volúmenes que la escalera de JMeter de eventos: **500, 2000, 5000 y 20000**. Importar en Insomnia, en orden:
