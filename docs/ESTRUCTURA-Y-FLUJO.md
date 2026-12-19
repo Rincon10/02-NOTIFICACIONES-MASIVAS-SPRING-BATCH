@@ -42,6 +42,10 @@ Hay dos grupos de tablas en la base de datos (PostgreSQL, o H2 en pruebas):
 
 ## 2. Flujo completo
 
+Vista general del procesamiento por chunks (el detalle por componente está en el diagrama de secuencia):
+
+![Flujo del job por chunks](01-Flujo-proceso.png)
+
 ```mermaid
 sequenceDiagram
     participant C as Cliente (curl / script)
