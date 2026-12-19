@@ -1,4 +1,4 @@
-package com.escuelaing.edu.co.distribuited_systems.batch_service.job;
+package com.escuelaing.edu.co.distribuited_systems.batch_service.job.processor;
 
 import com.escuelaing.edu.co.distribuited_systems.batch_service.config.NotificationBatchProperties;
 import com.escuelaing.edu.co.distribuited_systems.batch_service.dto.Client;
@@ -7,12 +7,14 @@ import jakarta.mail.internet.AddressException;
 import jakarta.mail.internet.InternetAddress;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.batch.item.ItemProcessor;
+import org.springframework.stereotype.Component;
 
 /**
  * Transforma un cliente en el correo a enviar. Los correos con direccion invalida se filtran
  * (devolver null) y quedan contabilizados en {@code filterCount}, en lugar de hacer fallar el chunk.
  */
 @Slf4j
+@Component
 public class ClientToEmailProcessor implements ItemProcessor<Client, EmailNotification> {
 
     private final NotificationBatchProperties properties;

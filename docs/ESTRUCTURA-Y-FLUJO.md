@@ -17,11 +17,19 @@ batch-service/src/main/java/.../batch_service/
 │   ├── ClientSeedService               genera clientes sintéticos e informa el rango de ids
 │   └── NotificationJobService          arma los parámetros del job, lo lanza, consulta y reinicia
 ├── job/                                ── el job de Spring Batch ──
-│   ├── NotificationJobConfig           define job, steps, reader, processors, writer, hilos y launcher
-│   ├── ClientIdRangePartitioner        parte el rango de ids en particiones
-│   ├── ClientToEmailProcessor          processor 1: cliente → correo (filtra correos inválidos)
-│   ├── DocumentGenerationProcessor     processor 2: genera el PDF y lo pega al correo
-│   └── SmtpEmailItemWriter             writer: envía el chunk por SMTP con el PDF adjunto
+│   ├── NotificationJobConfig           solo ensambla: job, steps, chunk, reintentos, hilos y launcher
+│   ├── partition/
+│   │   └── ClientIdRangePartitioner    parte el rango de ids en particiones
+│   ├── reader/
+│   │   └── ClientRangeItemReader       lee los clientes del rango de la partición (JDBC paginado)
+│   ├── processor/
+│   │   ├── NotificationItemProcessor   encadena los dos processors (CompositeItemProcessor)
+│   │   ├── ClientToEmailProcessor      processor 1: cliente → correo (filtra correos inválidos)
+│   │   └── DocumentGenerationProcessor processor 2: genera el PDF y lo pega al correo
+│   ├── writer/
+│   │   └── SmtpEmailItemWriter         writer: envía el chunk por SMTP con el PDF adjunto
+│   └── retry/
+│       └── MailRetryBackOffPolicy      espera exponencial entre reintentos (0,5 s ×2, máx. 5 s)
 ├── document/
 │   ├── DocumentGenerator               PDF/HTML idéntico al de la arquitectura de eventos
 │   ├── DocumentType                    PDF | HTML
@@ -114,13 +122,17 @@ Detalles que importan:
 
 ## 4. La configuración del job (`NotificationJobConfig`)
 
+`NotificationJobConfig` no contiene la lógica de lectura, procesamiento ni escritura: solo conecta las piezas
+(tamaño del chunk, reintentos, hilos, lanzamiento). Cada pieza es un componente de Spring en su propio paquete
+(`partition`, `reader`, `processor`, `writer`, `retry`), así que se puede leer, probar o reemplazar por separado.
+
 ```mermaid
 flowchart TD
     J["notificationJob"] --> MS["notificationManagerStep<br/>(step particionado)"]
     MS -- "ClientIdRangePartitioner<br/>gridSize particiones" --> P0["notificationWorkerStep:partition0"]
     MS --> P1["notificationWorkerStep:partition1"]
     MS --> PN["... partitionN"]
-    P0 --> R["clientReader<br/>JdbcPagingItemReader<br/>WHERE id BETWEEN minId AND maxId"]
+    P0 --> R["ClientRangeItemReader<br/>JDBC paginado<br/>WHERE id BETWEEN minId AND maxId"]
     R --> PR1["ClientToEmailProcessor<br/>Client → EmailNotification"]
     PR1 --> PR2["DocumentGenerationProcessor<br/>genera el PDF"]
     PR2 --> WR["SmtpEmailItemWriter<br/>send(MimeMessage...) con adjunto"]
@@ -129,19 +141,19 @@ flowchart TD
 
 Bean por bean:
 
-| Bean | Qué es | Por qué así |
+| Pieza | Qué es | Por qué así |
 |---|---|---|
 | `notificationJob` | El job: un solo step, el manager | El job no hace trabajo; solo agrupa los steps y queda registrado en los metadatos |
 | `notificationManagerStep` | Step **particionado**: pide las particiones al partitioner y lanza un worker por cada una en el `partitionTaskExecutor` | Espera a que terminen todos los workers. Si uno falla, el job queda `FAILED` |
 | `notificationWorkerStep` | Step **chunk-oriented**: lee, procesa y escribe en bloques de `batch.chunk-size` | Es la plantilla que se ejecuta una vez por partición, cada una con su rango |
-| `clientReader` | `JdbcPagingItemReader` con `@StepScope` | Lee el rango de *su* partición (`stepExecutionContext['minId'/'maxId']`), paginado y ordenado por `id`. Al paginar por clave, un reinicio sabe desde qué fila seguir |
-| `notificationProcessor` | `CompositeItemProcessor` con `@StepScope`: `ClientToEmailProcessor` y luego `DocumentGenerationProcessor` | El primero arma el correo y **filtra** los correos inválidos (devuelve `null` y cuenta en `filterCount`, sin fallar el chunk). El segundo genera el PDF según el parámetro `documentType` |
-| `SmtpEmailItemWriter` | Writer que recibe el chunk completo | Construye todos los `MimeMessage` (con el PDF adjunto en base64) y los manda en **un solo** `send(...)`: una conexión SMTP por chunk, no una por correo |
-| `faultTolerant().retry(MailException)` | Política de reintento del worker | Un error transitorio del SMTP reintenta el chunk hasta `batch.mail-retry-limit` veces, con espera exponencial de 0,5 s a 5 s. **No hay `skip`**: si sigue fallando, el step falla en vez de perder correos |
-| `clientIdRangePartitioner` | `@StepScope` | Recibe `minId`, `maxId` y `gridSize` de los `jobParameters` |
+| `reader/ClientRangeItemReader` | `@Component @StepScope`; envuelve un `JdbcPagingItemReader` llamado `clientReader` | Lee el rango de *su* partición (`stepExecutionContext['minId'/'maxId']`), paginado y ordenado por `id`. Al paginar por clave, un reinicio sabe desde qué fila seguir (claves `clientReader.*` en el contexto del step) |
+| `processor/NotificationItemProcessor` | `CompositeItemProcessor` con `@StepScope`: `ClientToEmailProcessor` (singleton) y luego `DocumentGenerationProcessor` (`@StepScope`, lee `documentType` y `run.id`) | El primero arma el correo y **filtra** los correos inválidos (devuelve `null` y cuenta en `filterCount`, sin fallar el chunk). El segundo genera el PDF según el parámetro `documentType` |
+| `writer/SmtpEmailItemWriter` | `@Component`; recibe el chunk completo | Construye todos los `MimeMessage` (con el PDF adjunto en base64) y los manda en **un solo** `send(...)`: una conexión SMTP por chunk, no una por correo |
+| `faultTolerant().retry(MailException)` + `retry/MailRetryBackOffPolicy` | Política de reintento del worker y su espera | Un error transitorio del SMTP reintenta el chunk hasta `batch.mail-retry-limit` veces, con espera exponencial de 0,5 s a 5 s (`MailRetryBackOffPolicy`). **No hay `skip`**: si sigue fallando, el step falla en vez de perder correos |
+| `partition/ClientIdRangePartitioner` | `@Component @StepScope` | Recibe `minId`, `maxId` y `gridSize` de los `jobParameters` |
 | `partitionTaskExecutor` | Pool fijo de `batch.max-threads` hilos | Es el techo real de paralelismo: con `gridSize=8` y 4 hilos, solo corren 4 particiones a la vez |
 | `asyncJobLauncher` | `TaskExecutorJobLauncher` con un executor asíncrono | Hace que la API devuelva `202` de inmediato en vez de bloquearse hasta que termine el job |
-| `documentGenerateTimer` | Métrica `notifications.document.generate` | Tiempo de generación de cada PDF (percentiles) en `/actuator/metrics` y `/actuator/prometheus` |
+| Métrica `notifications.document.generate` | `Timer` que registra `DocumentGenerationProcessor` | Tiempo de generación de cada PDF (percentiles) en `/actuator/metrics` y `/actuator/prometheus` |
 
 **`@StepScope`** significa que Spring crea el bean cuando arranca cada step, y no al iniciar la aplicación. Eso
 permite inyectarle valores que solo existen en ese momento: los parámetros del job o el rango de la partición.
