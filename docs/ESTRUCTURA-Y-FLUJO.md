@@ -191,13 +191,81 @@ Si el `send` falla, no se hace commit: se reintenta el chunk. El PDF se vuelve a
 
 ## 5. Escalado
 
-| Nivel | Cómo | Límite |
-|---|---|---|
-| Dentro de una instancia | `gridSize` particiones en paralelo | `BATCH_MAX_THREADS` hilos y `DB_POOL_SIZE` conexiones (una por hilo) |
-| Entre instancias | Cada réplica lanza el job con su `shardIndex` de `shardCount`: el servicio recorta el rango antes de partirlo | Reparto estático: si una instancia cae, su porción espera a que se reinicie |
+### Configuración desplegada (Azure, 19-dic-2026)
 
-Ejemplo con 3 réplicas y 20.000 clientes: la réplica 0 procesa 1–6.667, la 1 procesa 6.668–13.334 y la 2 procesa
-13.335–20.000. Cada una, a su vez, parte su porción en `gridSize` particiones.
+| Parámetro | Valor | Qué controla |
+|---|---|---|
+| Contenedor | 0,5 vCPU / 1 GiB, **1 réplica** (`--min-replicas 1 --max-replicas 1`) | Igual que cada servicio de la arquitectura de eventos |
+| `BATCH_GRID_SIZE` (`gridSize`) | 4 | Particiones en que se divide el rango de clientes |
+| `BATCH_MAX_THREADS` | 8 | Hilos del `partitionTaskExecutor`: cuántas particiones corren a la vez |
+| `BATCH_CHUNK_SIZE` | 100 | Clientes por chunk: lectura, PDF, envío y commit |
+| `BATCH_MAIL_RETRY_LIMIT` | 3 | Intentos por chunk ante `MailException` (backoff 0,5 s ×2, máx. 5 s) |
+| `DB_POOL_SIZE` | 20 | Conexiones a PostgreSQL; debe superar `BATCH_MAX_THREADS` (una por hilo) |
+| PostgreSQL | Flexible Server B1ms, base `notifications` | Clientes y tablas `BATCH_*` (estado y reinicio) |
+| Correo | Mailpit del environment (0,25 vCPU, SMTP interno `mailpit:1025`) | El mismo que usó la arquitectura de eventos |
+
+### Dos niveles de paralelismo
+
+| Nivel | Cómo | Quién reparte | Límite |
+|---|---|---|---|
+| **Dentro de una instancia** (particiones) | `gridSize` particiones en paralelo, una por hilo | Spring Batch (`ClientIdRangePartitioner` + `partitionTaskExecutor`) | CPU del contenedor, `BATCH_MAX_THREADS` y `DB_POOL_SIZE` |
+| **Entre instancias** (sharding) | Cada instancia lanza el job con su `shardIndex` de `shardCount`; el servicio recorta el rango antes de partirlo (`NotificationJobService`) | Quien lanza los jobs (persona, script o scheduler) | Reparto estático; PostgreSQL compartido |
+
+Las particiones son paralelismo vertical: varios hilos en el mismo contenedor. El job dura lo que tarda la partición
+más lenta, no la suma de todas. En la prueba de 5000 clientes las 4 particiones tardaron entre 32,8 y 33,6 s y el job
+33,7 s (`docs/evidencias/pruebas-tamano/5000/batch-service-console.log`).
+
+Ejemplo de sharding con 3 instancias y 20.000 clientes: la instancia 0 procesa 1–6.667, la 1 procesa 6.668–13.334 y la
+2 procesa 13.335–20.000. Cada una, a su vez, parte su porción en `gridSize` particiones.
+
+```
+batch-service-1: POST /api/jobs/notifications {"shardIndex":0,"shardCount":3,"gridSize":2}
+batch-service-2: POST /api/jobs/notifications {"shardIndex":1,"shardCount":3,"gridSize":2}
+batch-service-3: POST /api/jobs/notifications {"shardIndex":2,"shardCount":3,"gridSize":2}
+```
+
+### Por qué no basta con subir las réplicas
+
+En eventos y en Spring Cloud cada notificación es una unidad independiente: al subir réplicas, Kafka o el gateway
+reparten el trabajo solos. Aquí el trabajo es **un job sobre un rango de la base**:
+
+- `POST /api/jobs/notifications` llega a una sola réplica, que procesa todo el lote; las demás quedan ociosas.
+- Lanzar el mismo job en otra réplica con los mismos parámetros no reparte nada: Spring Batch lo rechaza porque esa
+  instancia de job ya existe; con otros parámetros enviaría los mismos correos dos veces.
+- Las particiones reparten entre **hilos del mismo contenedor**, no entre contenedores.
+
+Por eso el despliegue usa una réplica fija, y el crecimiento horizontal se hace con instancias separadas
+(`batch-service-1..3`), cada una con su shard. Son apps distintas en Container Apps porque el sharding necesita dirigir
+cada petición a una instancia concreta, algo que el balanceo de réplicas de una misma app no permite.
+
+### Limitaciones del sharding (declararlas en la comparación)
+
+- **Coordinación externa:** alguien debe lanzar cada shard y consolidar los resultados (`GET /api/jobs/{id}` en cada
+  instancia).
+- **Reparto estático:** si una instancia muere, su porción queda pendiente hasta que alguien la reinicie; las demás
+  no la toman.
+- **Cambiar el número de instancias** obliga a recalcular los rangos (`shardCount`).
+- **Recurso compartido:** todas usan el mismo PostgreSQL B1ms (≈ 35 conexiones en total): con 3 instancias hay que
+  bajar `DB_POOL_SIZE` a ≤ 10.
+
+### Alternativas de Spring Batch para escalar con más instancias (no implementadas)
+
+- **Remote partitioning:** el manager publica cada partición en un broker (Kafka, RabbitMQ) y los workers disponibles
+  la toman; añadir workers sí reparte el trabajo automáticamente.
+- **Remote chunking:** el manager lee y envía los chunks por el broker; los workers procesan y escriben.
+
+Ambas requieren un broker de mensajería, lo que acerca esta alternativa a la arquitectura de eventos. Se dejaron fuera
+para que la comparación muestre el modelo por lotes en su forma más simple.
+
+### Resumen para la comparación
+
+| | Eventos (Kafka) | Spring Cloud (síncrono) | Spring Batch |
+|---|---|---|---|
+| Unidad de trabajo | Un mensaje por notificación | Una petición HTTP por notificación | Un job por lote (rango de clientes) |
+| Paralelismo principal | Entre instancias (consumidores) | Entre instancias (réplicas) | Dentro de la instancia (particiones e hilos) |
+| Escalar horizontalmente | Subir consumidores: Kafka reparte | Subir réplicas: gateway/Eureka reparte | Sharding manual entre instancias, o remote partitioning con broker |
+| Coordinación del reparto | Automática | Automática | Externa |
+| Fortaleza | Elasticidad y desacople | Simplicidad y respuesta inmediata | Reinicio desde el último chunk y consistencia del lote |
 
 ## 6. Fallos y reinicio
 

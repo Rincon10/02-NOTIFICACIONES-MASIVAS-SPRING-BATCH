@@ -1,0 +1,3 @@
+13:54:01  "status":"STARTED"  "writeCount":0  "rollbackCount":0
+13:54:04  "status":"STARTED"  "writeCount":225  "rollbackCount":0
+13:54:06  "status":"COMPLETED"  "writeCount":500  "rollbackCount":0

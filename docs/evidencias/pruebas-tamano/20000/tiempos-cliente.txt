@@ -1,0 +1,2 @@
+2026-12-19T18:58:14.234Z inicio (cliente)
+2026-12-19T19:00:28.176Z fin visto por el cliente

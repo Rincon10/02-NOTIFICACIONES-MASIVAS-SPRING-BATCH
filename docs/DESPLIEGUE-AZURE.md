@@ -78,6 +78,8 @@ Por cada tamaño: Sembrar N → Vaciar Mailpit → Lanzar job → Estado hasta `
 `durationMs` es el tiempo del job medido por Spring Batch y `emailsPerSecond` su throughput. A diferencia de
 eventos, aquí no hay una petición HTTP por notificación: una sola petición procesa todo el lote.
 
+Resultados de los cuatro tamaños (tiempos, capturas, logs): [evidencias/pruebas-tamano/](evidencias/pruebas-tamano/README.md).
+
 ## Redesplegar y apagar
 
 ```bash

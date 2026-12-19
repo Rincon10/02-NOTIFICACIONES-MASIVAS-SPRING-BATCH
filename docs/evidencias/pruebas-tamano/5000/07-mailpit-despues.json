@@ -1,0 +1,18 @@
+{
+    "Version": "v1.35.1",
+    "LatestVersion": "v1.35.1",
+    "Database": "/tmp/mailpit-2480647316.db",
+    "DatabaseSize": 16740352,
+    "Messages": 5000,
+    "Unread": 5000,
+    "Tags": {},
+    "RuntimeStats": {
+        "Uptime": 286457,
+        "Memory": 24402184,
+        "MessagesDeleted": 3700,
+        "SMTPAccepted": 8700,
+        "SMTPAcceptedSize": 23307853,
+        "SMTPRejected": 0,
+        "SMTPIgnored": 0
+    }
+}

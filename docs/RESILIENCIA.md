@@ -85,6 +85,23 @@ los **mismos parámetros**, y Spring Batch salta lo ya confirmado y procesa solo
 - Job 2: **FAILED**, `writeCount=0`. Mailpit: **0 correos**. No se envió nada a medias y los 10 quedaron pendientes.
 - `POST /api/jobs/2/restart` → ejecución 3: **COMPLETED**, `writeCount=10`. Mailpit: **10 correos, 10 PDF íntegros**.
 
+## 3. Evidencia en Azure: dónde se ve la lógica de resiliencia
+
+Las pruebas por tamaño en Azure (`evidencias/pruebas-tamano/`) no inyectan fallos: muestran la lógica funcionando en
+el caso normal, a escala, y dejan los datos con los que se reiniciaría un job.
+
+| Qué demuestra | Archivo |
+|---|---|
+| Cada chunk se confirmó sin reintentos (`rollbackCount` 0) y se escribió lo mismo que se leyó, en 500, 2000, 5000 y 20000 clientes | [`500/06-estado-job.json`](evidencias/pruebas-tamano/500/06-estado-job.json), [`2000/06-estado-job.json`](evidencias/pruebas-tamano/2000/06-estado-job.json), [`5000/06-estado-job.json`](evidencias/pruebas-tamano/5000/06-estado-job.json), [`20000/06-estado-job.json`](evidencias/pruebas-tamano/20000/06-estado-job.json) |
+| El avance se confirma por chunks de 100: `writeCount` crece de a cientos y nunca retrocede | [`20000/05-sondeo.txt`](evidencias/pruebas-tamano/20000/05-sondeo.txt) |
+| Cada partición es un step con su propio estado (la base del reinicio por partición) y todas terminan | [`20000/batch-service-console.log`](evidencias/pruebas-tamano/20000/batch-service-console.log) (`notificationWorkerStep:partition0..3 executed in …`) |
+| Entrega final igual a lo procesado: ningún correo perdido ni rechazado | [`20000/07-mailpit-despues.json`](evidencias/pruebas-tamano/20000/07-mailpit-despues.json) (`SMTPAccepted`, `SMTPRejected` 0), [`20000/capturas/mailpit-20000.png`](evidencias/pruebas-tamano/20000/capturas/mailpit-20000.png) |
+| Configuración de reintentos desplegada (`BATCH_MAIL_RETRY_LIMIT=3`) | [`despliegue-azure-2026-12-19/batch-service-config.json`](evidencias/despliegue-azure-2026-12-19/batch-service-config.json) |
+
+Los fallos (reintento con backoff, `FAILED` sin pérdidas y reinicio) se demuestran en los escenarios A y B, en local,
+con un SMTP que falla a propósito: [`evidencias/reintentos/`](evidencias/reintentos/) y
+[`tras-refactor-2026-12-19/`](evidencias/reintentos/tras-refactor-2026-12-19/).
+
 ## Limitaciones (declararlas)
 - **Al menos una vez.** Si el SMTP aceptó parte de un chunk y después falló, el reintento reenvía esos correos. Los
   duplicados quedan acotados a un chunk por partición. En esta prueba no hubo, porque el SMTP rechazaba la conexión

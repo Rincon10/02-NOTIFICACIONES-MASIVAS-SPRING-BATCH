@@ -1,0 +1,23 @@
+{
+    "executionId": 8,
+    "status": "COMPLETED",
+    "exitCode": "COMPLETED",
+    "parameters": {
+        "maxId": 20000,
+        "gridSize": 4,
+        "minId": 1,
+        "documentType": "PDF",
+        "run.id": "4c21b7bb-bd45-4001-91fc-a6a939cbd80a"
+    },
+    "startTime": "2026-12-19T18:58:14.534903",
+    "endTime": "2026-12-19T19:00:25.802004",
+    "durationMs": 131267,
+    "partitions": 4,
+    "readCount": 20000,
+    "writeCount": 20000,
+    "filterCount": 0,
+    "skipCount": 0,
+    "rollbackCount": 0,
+    "emailsPerSecond": 152.36,
+    "failure": null
+}

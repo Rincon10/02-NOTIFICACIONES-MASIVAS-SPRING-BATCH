@@ -1,0 +1,1 @@
+{"executionId":8,"status":"STARTING","exitCode":"UNKNOWN","parameters":{"maxId":20000,"gridSize":4,"minId":1,"documentType":"PDF","run.id":"4c21b7bb-bd45-4001-91fc-a6a939cbd80a"},"startTime":null,"endTime":null,"durationMs":0,"partitions":0,"readCount":0,"writeCount":0,"filterCount":0,"skipCount":0,"rollbackCount":0,"emailsPerSecond":0.0,"failure":null}

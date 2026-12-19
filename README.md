@@ -116,5 +116,5 @@ SPRING_PROFILES_ACTIVE=h2 MAIL_HOST=localhost MAIL_PORT=1025 java -jar target/ba
 - Protocolo comparativo de las tres alternativas: `docs/BENCHMARK-COMPARATIVO.md` en el repositorio de Spring Cloud.
 - Script: `./scripts/benchmark.sh <volumen> <gridSize> [repetición]` (`DOCUMENT_TYPE=NONE` para medir sin PDF).
 - Azure Container Apps: [docs/DESPLIEGUE-AZURE.md](docs/DESPLIEGUE-AZURE.md) (paso a paso con capturas en el Word de `docs/`, evidencia en `docs/evidencias/despliegue-azure-2026-12-19/`).
-- Pruebas por tamaño (500, 2000, 5000, 20000) con Insomnia: `docs/insomnia/` (importar `01-configuracion` y luego `02-pruebas`).
+- Pruebas por tamaño en Azure (500, 2000, 5000, 20000), con capturas, logs y tiempos para el benchmark: [docs/evidencias/pruebas-tamano/](docs/evidencias/pruebas-tamano/README.md). Script: `scripts/pruebas-tamano/prueba.sh <N>`; también con Insomnia: `docs/insomnia/`.
 - Resiliencia (reintentos con backoff y reinicio del job, con evidencia): [docs/RESILIENCIA.md](docs/RESILIENCIA.md).
