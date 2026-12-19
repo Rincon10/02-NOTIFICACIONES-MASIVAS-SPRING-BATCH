@@ -1,0 +1,29 @@
+PS C:\proyectos\02-NOTIFICACIONES-MASIVAS-SPRING-BATCH> az containerapp logs show --name batch-service --resource-group dns-student-rg --type console --tail 300 --format text
+2026-12-19T18:25:55.33203  Connecting to the container 'batch-service'...
+2026-12-19T18:25:55.36494  Successfully Connected to container: 'batch-service' [Revision: 'batch-service--euj12eo', Replica: 'batch-service--euj12eo-5dd56f754c-s57hd']
+2026-12-19T18:25:37.4169446Z stdout F 
+2026-12-19T18:25:37.4169905Z stdout F   .   ____          _            __ _ _
+2026-12-19T18:25:37.4170225Z stdout F  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+2026-12-19T18:25:37.4170250Z stdout F ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+2026-12-19T18:25:37.4170268Z stdout F  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+2026-12-19T18:25:37.4170285Z stdout F   '  |____| .__|_| |_|_| |_\__, | / / / /
+2026-12-19T18:25:37.4170300Z stdout F  =========|_|==============|___/=/_/_/_/
+2026-12-19T18:25:37.4170317Z stdout F 
+2026-12-19T18:25:37.4170332Z stdout F  :: Spring Boot ::                (v3.4.0)
+2026-12-19T18:25:37.4170348Z stdout F 
+2026-12-19T18:25:37.4911310Z stdout F 2026-12-19T18:25:37.488Z  INFO 1 --- [batch-service] [           main] c.e.e.c.d.b.BatchServiceApplication      : Starting BatchServiceApplication v0.0.1-SNAPSHOT using Java 21.0.13.1 with PID 1 (/app/app.jar started by root in /app)
+2026-12-19T18:25:37.4918604Z stdout F 2026-12-19T18:25:37.491Z  INFO 1 --- [batch-service] [           main] c.e.e.c.d.b.BatchServiceApplication      : No active profile set, falling back to 1 default profile: "default"
+2026-12-19T18:25:38.7529137Z stdout F 2026-12-19T18:25:38.752Z  INFO 1 --- [batch-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8081 (http)
+2026-12-19T18:25:38.7632179Z stdout F 2026-12-19T18:25:38.762Z  INFO 1 --- [batch-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-19T18:25:38.7633918Z stdout F 2026-12-19T18:25:38.763Z  INFO 1 --- [batch-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.33]
+2026-12-19T18:25:38.7896057Z stdout F 2026-12-19T18:25:38.789Z  INFO 1 --- [batch-service] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-19T18:25:38.7907548Z stdout F 2026-12-19T18:25:38.790Z  INFO 1 --- [batch-service] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1238 ms
+2026-12-19T18:25:39.0383971Z stdout F 2026-12-19T18:25:39.037Z  INFO 1 --- [batch-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-19T18:25:39.4135985Z stdout F 2026-12-19T18:25:39.413Z  INFO 1 --- [batch-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@61b60600
+2026-12-19T18:25:39.4148187Z stdout F 2026-12-19T18:25:39.414Z  INFO 1 --- [batch-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-19T18:25:40.1877634Z stdout F 2026-12-19T18:25:40.187Z  INFO 1 --- [batch-service] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 4 endpoints beneath base path '/actuator'
+2026-12-19T18:25:40.2549887Z stdout F 2026-12-19T18:25:40.254Z  INFO 1 --- [batch-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8081 (http) with context path '/'
+2026-12-19T18:25:40.2653288Z stdout F 2026-12-19T18:25:40.264Z  INFO 1 --- [batch-service] [           main] c.e.e.c.d.b.BatchServiceApplication      : Started BatchServiceApplication in 3.135 seconds (process running for 3.569)
+2026-12-19T18:25:46.5978787Z stdout F 2026-12-19T18:25:46.597Z  INFO 1 --- [batch-service] [nio-8081-exec-5] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-19T18:25:46.5979319Z stdout F 2026-12-19T18:25:46.597Z  INFO 1 --- [batch-service] [nio-8081-exec-5] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-19T18:25:46.5997072Z stdout F 2026-12-19T18:25:46.599Z  INFO 1 --- [batch-service] [nio-8081-exec-5] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms

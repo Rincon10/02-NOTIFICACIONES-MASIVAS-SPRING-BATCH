@@ -1,0 +1,2 @@
+PS C:\proyectos\02-NOTIFICACIONES-MASIVAS-SPRING-BATCH> az acr login --name dnsstudentacr
+Login Succeeded

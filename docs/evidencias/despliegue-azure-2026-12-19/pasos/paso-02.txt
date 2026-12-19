@@ -1,0 +1,12 @@
+PS C:\proyectos\02-NOTIFICACIONES-MASIVAS-SPRING-BATCH> az resource list -g dns-student-rg --query [].{nombre:name, tipo:type} -o table
+Nombre                      Tipo
+--------------------------  -----------------------------------------
+dnsstudentacr               Microsoft.ContainerRegistry/registries
+dns-student-pg              Microsoft.DBforPostgreSQL/flexibleServers
+workspace-dnsstudentrgVzXD  Microsoft.OperationalInsights/workspaces
+dns-student-env             Microsoft.App/managedEnvironments
+mailpit                     Microsoft.App/containerApps
+customer-service            Microsoft.App/containerApps
+document-service            Microsoft.App/containerApps
+generator-service           Microsoft.App/containerApps
+notification-service        Microsoft.App/containerApps

@@ -1,0 +1,2511 @@
+{
+    "total": 100,
+    "unread": 100,
+    "count": 100,
+    "messages_count": 100,
+    "messages_unread": 100,
+    "start": 0,
+    "tags": [],
+    "messages": [
+        {
+            "ID": "5sTM0IekS0y5jvcLUS01Ta",
+            "MessageID": "775970145.599.1797704978208@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente100@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:38.296Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2664,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 100, Su factura No. 100 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "7Frum3ecO8UtRLKWLTp1Gj",
+            "MessageID": "1826815700.598.1797704978105@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente99@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:38.197Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2659,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 99, Su factura No. 99 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "7GXAcqDUHI2BxDr10u6Ht3",
+            "MessageID": "1629718829.597.1797704978103@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente75@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:38.194Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2656,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 75, Su factura No. 75 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "0kLx9AeArZWH93RQRRd3s4",
+            "MessageID": "367224926.596.1797704978102@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente50@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:38.193Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2652,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 50, Su factura No. 50 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "474dUHVjZfJacbuOWKE27j",
+            "MessageID": "1413641940.595.1797704978096@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente98@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:38.1Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2656,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 98, Su factura No. 98 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "32TDsAwjvKqkYQJX9FiD9n",
+            "MessageID": "2117849824.593.1797704978094@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente74@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:38.099Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2656,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 74, Su factura No. 74 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "3DXCns1rgGwj7R52w9d42s",
+            "MessageID": "1102862098.594.1797704978095@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente49@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:38.099Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2660,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 49, Su factura No. 49 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "0OitnPIN2pESojUVHk5FuN",
+            "MessageID": "789980759.592.1797704978002@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente97@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:38.092Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2655,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 97, Su factura No. 97 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "3xJ8tKth8psPXbdYB2oWcU",
+            "MessageID": "1692961376.590.1797704978001@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente25@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:38.091Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2656,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 25, Su factura No. 25 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "1xr7PI1ldTB3bFaI5wg6t2",
+            "MessageID": "1331320713.591.1797704978001@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente48@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:38.091Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2660,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 48, Su factura No. 48 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "1TKsLVv1DmTXRLCuWdz53H",
+            "MessageID": "1367914733.589.1797704977999@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente73@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:38.003Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2649,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 73, Su factura No. 73 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "1ABaP3ntZTEaEuqPq3qnZO",
+            "MessageID": "661629161.588.1797704977993@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente96@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.997Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2658,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 96, Su factura No. 96 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "4OcSx83XI3OkDoQ1pgtcSp",
+            "MessageID": "927583254.586.1797704977992@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente24@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.997Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2656,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 24, Su factura No. 24 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "2cycHmhkxXKZJN21AvwxeM",
+            "MessageID": "1829346214.587.1797704977992@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente47@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.997Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2660,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 47, Su factura No. 47 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "2cyw4pQceQseosTBqtQOvl",
+            "MessageID": "1824128989.585.1797704977912@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente72@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.995Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2660,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 72, Su factura No. 72 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "6UB9GVpEMGbUfdBhAgEW36",
+            "MessageID": "597511245.584.1797704977902@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente23@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.909Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2655,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 23, Su factura No. 23 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "2o6n2r8fzWCOVbBY8r4FmU",
+            "MessageID": "595484756.582.1797704977893@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente46@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.899Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2656,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 46, Su factura No. 46 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "7mNDxarynB9b1REC1gSjJW",
+            "MessageID": "178363591.583.1797704977893@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente95@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.898Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2652,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 95, Su factura No. 95 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "1vZzYAMzkTlUrenKNeodSO",
+            "MessageID": "579800678.581.1797704977893@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente71@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.898Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2655,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 71, Su factura No. 71 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "7US2ho9Ce3b5X4fCLF0Qk8",
+            "MessageID": "1953023608.580.1797704977893@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente22@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.898Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2657,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 22, Su factura No. 22 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "7mvRrzHCZzakMSXrmbGGEP",
+            "MessageID": "2132988917.579.1797704977811@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente70@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.815Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2656,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 70, Su factura No. 70 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "2a4uszOgH7CRKBjiJXrVfD",
+            "MessageID": "1327014766.577.1797704977800@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente69@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.806Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2660,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 69, Su factura No. 69 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "4MprcxXTem6cVE6R7SInum",
+            "MessageID": "120210992.578.1797704977800@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente21@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.806Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2655,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 21, Su factura No. 21 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "4DX5KxPgd376jca8xG5d1s",
+            "MessageID": "722246874.575.1797704977798@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente45@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.806Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2655,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 45, Su factura No. 45 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "1bbwERDXYcOIqBkiRCGThH",
+            "MessageID": "1554185352.576.1797704977798@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente94@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.805Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2655,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 94, Su factura No. 94 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "3ItfasfNzRcojN7IN1Buqe",
+            "MessageID": "673697710.574.1797704977712@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente20@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.796Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2659,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 20, Su factura No. 20 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "1SikuSEGdyjmmtKHQcaE50",
+            "MessageID": "323791968.573.1797704977710@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente68@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.796Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2656,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 68, Su factura No. 68 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "7f4bs3eNBiu7Erb3ld3gf5",
+            "MessageID": "1186520686.572.1797704977708@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente44@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.792Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2652,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 44, Su factura No. 44 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "2kilWjoLyDdaIe835R0XDo",
+            "MessageID": "1125822833.571.1797704977708@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente93@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.792Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2652,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 93, Su factura No. 93 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "0y69001rqyoPKZWJHqfKeD",
+            "MessageID": "1167112921.569.1797704977702@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente19@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.707Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2657,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 19, Su factura No. 19 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "5SKXQkTDpPcGUzZDW9sI8v",
+            "MessageID": "1316954169.570.1797704977703@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente67@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.707Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2656,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 67, Su factura No. 67 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "6seCaJLu4DvM3KNqdAs3jW",
+            "MessageID": "941273331.568.1797704977701@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente43@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.705Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2659,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 43, Su factura No. 43 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "0N8zrDCjO1ENVMZEf6HZmB",
+            "MessageID": "1586832840.567.1797704977697@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente92@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.704Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2659,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 92, Su factura No. 92 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "44bzXKbRR65ffXxfr9AF5S",
+            "MessageID": "1673865726.566.1797704977693@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente66@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.699Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2660,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 66, Su factura No. 66 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "4fmk1233IV5JjoyNWGAY48",
+            "MessageID": "1672439466.565.1797704977691@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente18@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.699Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2660,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 18, Su factura No. 18 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "2BAEeygzjQxr2JdVnghEDh",
+            "MessageID": "499849549.564.1797704977608@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente42@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.693Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2655,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 42, Su factura No. 42 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "78wS426z7gBWf3K83mZsOw",
+            "MessageID": "1914710046.563.1797704977605@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente91@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.691Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2655,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 91, Su factura No. 91 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "4KAyLEBkF4Unj6ggVzMIBI",
+            "MessageID": "1624334248.562.1797704977602@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente65@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.608Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2660,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 65, Su factura No. 65 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "0scnntuxz6VQBB7RsPHhGd",
+            "MessageID": "101869065.561.1797704977597@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente17@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.605Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2656,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 17, Su factura No. 17 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "2C4jGUQteCqBaD4xi4RiuH",
+            "MessageID": "29754312.560.1797704977596@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente41@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.603Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2650,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 41, Su factura No. 41 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "3ms1mr3O00LJIgvTXssr9T",
+            "MessageID": "1873791608.559.1797704977593@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente90@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.6Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2655,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 90, Su factura No. 90 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "2Mz9NgSdpQYOJdNFH1DYzC",
+            "MessageID": "95202705.558.1797704977507@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente64@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.596Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2655,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 64, Su factura No. 64 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "1i8cmUvdO6luZUGnv1oUns",
+            "MessageID": "567699271.556.1797704977505@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente16@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.592Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2652,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 16, Su factura No. 16 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "3ojJoEn04zcnd0b0vcQY7T",
+            "MessageID": "1247149933.557.1797704977506@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente40@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.592Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2651,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 40, Su factura No. 40 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "2uaYztmoGOFkvLkYpLG1gd",
+            "MessageID": "1418582682.555.1797704977499@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente89@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.507Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2652,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 89, Su factura No. 89 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "4NtYU6zEiNlukX5R0eabao",
+            "MessageID": "540117155.554.1797704977497@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente63@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.502Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2659,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 63, Su factura No. 63 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "2Ig7SSbbP5XIGpaz6Xn0tE",
+            "MessageID": "1262115425.552.1797704977496@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente39@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.501Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2656,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 39, Su factura No. 39 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "4q1QM6mjtJsR6YY53GP3Oy",
+            "MessageID": "920930210.553.1797704977496@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente15@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.501Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2653,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 15, Su factura No. 15 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "0r322uiaSa7MIEwGFNyMti",
+            "MessageID": "1271646351.551.1797704977404@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente88@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.495Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2659,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 88, Su factura No. 88 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "1fo5HewEmBs0r5jv1OATHF",
+            "MessageID": "1254083364.549.1797704977400@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente14@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.492Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2656,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 14, Su factura No. 14 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "73KgvT8k2gLnVq1MwZrxWH",
+            "MessageID": "242481270.550.1797704977403@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente38@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.492Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2656,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 38, Su factura No. 38 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "5sIsJdfh9nEkXRM2G2nqso",
+            "MessageID": "1756606792.548.1797704977400@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente62@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.491Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2660,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 62, Su factura No. 62 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "2s9w8Kn2AYdwCvv6wirCRM",
+            "MessageID": "97295145.547.1797704977395@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente87@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.4Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2654,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 87, Su factura No. 87 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "6ND48CyRztLkaM9SmHGfsF",
+            "MessageID": "1602700534.546.1797704977393@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente37@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.397Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2660,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 37, Su factura No. 37 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "5YuDsysMFrDeBsbv3MHNy9",
+            "MessageID": "805020932.545.1797704977393@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente13@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.397Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2653,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 13, Su factura No. 13 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "4n4hVwCvSftofom6ROn5rH",
+            "MessageID": "50458677.544.1797704977391@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente61@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.396Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2655,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 61, Su factura No. 61 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "06VyB2V1QoZ6KstV4Xt6Xm",
+            "MessageID": "846832537.540.1797704977302@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente86@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.391Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2658,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 86, Su factura No. 86 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "5kZ4BAOTJbD30epxUF4j0G",
+            "MessageID": "1243228394.543.1797704977304@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente12@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.308Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2653,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 12, Su factura No. 12 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "2ytDXdOuHcMGJ7ZmCE1taO",
+            "MessageID": "1021173954.542.1797704977303@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente36@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.307Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2660,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 36, Su factura No. 36 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "4Qa4J01UXTdC7iRwDobZWr",
+            "MessageID": "1804918367.541.1797704977302@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente60@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.306Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2653,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 60, Su factura No. 60 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "2fA0JCSk7KP8HyVTYeysvr",
+            "MessageID": "876743581.539.1797704977297@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente11@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.301Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2652,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 11, Su factura No. 11 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "2qOzR6Wo2xfNjznR5H0iNF",
+            "MessageID": "222341558.538.1797704977295@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente35@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.3Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2659,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 35, Su factura No. 35 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "1UyP6SUfnaukAYjld7h7CI",
+            "MessageID": "1907416128.536.1797704977293@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente59@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.298Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2656,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 59, Su factura No. 59 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "3wOcarxA8SDTIYQBqNz8JY",
+            "MessageID": "1123207210.537.1797704977293@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente85@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.298Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2659,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 85, Su factura No. 85 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "0YYnCBFcrcUu1s1ueev8Xd",
+            "MessageID": "1131812649.535.1797704977204@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente10@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.293Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2660,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 10, Su factura No. 10 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "1nzk5zLlnfZQYP22Bhm23O",
+            "MessageID": "1317230324.534.1797704977201@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente34@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.291Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2652,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 34, Su factura No. 34 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "4xnfgWADZqTyZmahz9K8v0",
+            "MessageID": "1100556969.532.1797704977197@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente84@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.206Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2652,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 84, Su factura No. 84 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "5MWWayxDE1765dMAAeS71l",
+            "MessageID": "570122772.533.1797704977200@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente58@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.205Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2659,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 58, Su factura No. 58 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "3INVP460COMkThMdbBCMgY",
+            "MessageID": "1323843054.531.1797704977196@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente9@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.2Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2651,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 9, Su factura No. 9 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "2n9ni0MlmpHINjzdvJFESO",
+            "MessageID": "2005915232.530.1797704977193@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente33@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.197Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2657,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 33, Su factura No. 33 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "6LS9uAD4VyJy1XDvs8t6Ev",
+            "MessageID": "1938458218.529.1797704977191@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente57@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.196Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2660,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 57, Su factura No. 57 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "0tqHy8ffdxvqpq2b3nPTOE",
+            "MessageID": "1549319079.528.1797704977102@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente83@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.194Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2651,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 83, Su factura No. 83 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "4sFPvT3kGzftFSsj8ijYdW",
+            "MessageID": "1128819103.527.1797704977100@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente8@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.191Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2652,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 8, Su factura No. 8 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "4xwpDPh1CYzvnuvjI4CRLA",
+            "MessageID": "1005011343.526.1797704977099@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente32@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.104Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2649,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 32, Su factura No. 32 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "5WMEWK7MiUc8HaUkmbTcMO",
+            "MessageID": "417849970.525.1797704977095@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente56@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.101Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2659,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 56, Su factura No. 56 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "2VMgQADW7Ubc77vzVUTLLY",
+            "MessageID": "324122584.524.1797704977091@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente82@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.097Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2651,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 82, Su factura No. 82 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "7jui8xP0wrDVNaM6YPoYhP",
+            "MessageID": "254627753.523.1797704977091@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente7@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.096Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2651,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 7, Su factura No. 7 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "3IAxv5HYs3GCx5u0XsI7ZY",
+            "MessageID": "1208372701.522.1797704977004@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente31@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.095Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2656,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 31, Su factura No. 31 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "0yj3ASKV6W3Wf4dDZIKY49",
+            "MessageID": "1145074993.521.1797704976998@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente55@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.092Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2653,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 55, Su factura No. 55 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "6lSaKtc0ADbNplgSBxptGo",
+            "MessageID": "1933909777.519.1797704976993@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente81@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.002Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2655,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 81, Su factura No. 81 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "5BFJfOIqqdbgf1jVesE2M4",
+            "MessageID": "532368652.520.1797704976995@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente6@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:37.002Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2654,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 6, Su factura No. 6 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "60kUPVKHTAKEHsZav1ys38",
+            "MessageID": "830268841.518.1797704976901@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente30@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:36.998Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2659,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 30, Su factura No. 30 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "1oZcKPq3nANFQqydxGPAHw",
+            "MessageID": "136284562.516.1797704976897@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente54@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:36.992Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2655,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 54, Su factura No. 54 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "58P46gHjBXq5nLb039w25v",
+            "MessageID": "987675219.517.1797704976897@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente5@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:36.991Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2651,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 5, Su factura No. 5 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "5aFh6LrQeko8vLNYzVF63F",
+            "MessageID": "849726292.515.1797704976893@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente80@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:36.898Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2651,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 80, Su factura No. 80 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "7AovAAuXw84r3DfEANosBn",
+            "MessageID": "427914818.514.1797704976891@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente29@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:36.897Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2659,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 29, Su factura No. 29 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "75chREBUQBw4Cv5Aq0Pj7Q",
+            "MessageID": "1864773471.513.1797704976813@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente4@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:36.894Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2655,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 4, Su factura No. 4 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "0Kvu8QSTfApLRXTerN1XRv",
+            "MessageID": "994664918.511.1797704976808@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente53@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:36.892Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2659,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 53, Su factura No. 53 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "5dMq1Cj7HT5wXZkj4OC5so",
+            "MessageID": "2124192899.512.1797704976810@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente79@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:36.816Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2655,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 79, Su factura No. 79 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "1OJACVjTA2UtuSo8rhjRf8",
+            "MessageID": "1700496967.510.1797704976795@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente28@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:36.806Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2653,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 28, Su factura No. 28 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "2Y6KQ872jy8zfjMIYLwUeR",
+            "MessageID": "1924467728.508.1797704976794@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente3@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:36.806Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2648,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 3, Su factura No. 3 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "3EPERcR7bzHBMYUneGOiyl",
+            "MessageID": "1554164027.509.1797704976794@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente78@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:36.803Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2656,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 78, Su factura No. 78 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "6EJWLaNnlsFpsWBx8zoKev",
+            "MessageID": "235315208.507.1797704976739@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente52@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:36.8Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2652,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 52, Su factura No. 52 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "4Rx4HmtGMZl3AkdDfCNuG8",
+            "MessageID": "1028296023.505.1797704976701@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente27@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:36.791Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2653,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 27, Su factura No. 27 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "5lMlFCzDtTlor0WSO8PXgZ",
+            "MessageID": "1054506219.506.1797704976702@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente77@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:36.707Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2656,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 77, Su factura No. 77 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "3t4MEFhbnKuJKGDJuOIsiT",
+            "MessageID": "769456753.504.1797704976701@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente2@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:36.705Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2651,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 2, Su factura No. 2 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "1UeVN6krrGdKzQGS6eHJrz",
+            "MessageID": "381865116.503.1797704976697@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente51@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:36.703Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2655,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 51, Su factura No. 51 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "0dw1Vgk3XijbqoHqnsPvk2",
+            "MessageID": "793031603.496.1797704976639@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente76@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:36.696Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2655,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 76, Su factura No. 76 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "4GfZEnuEty0ez4bCHvRshM",
+            "MessageID": "199692322.474.1797704976600@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente26@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:36.696Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2659,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 26, Su factura No. 26 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        },
+        {
+            "ID": "4f5TTf9d0kegqfoNJw0eFo",
+            "MessageID": "155261318.495.1797704976605@batch-service--euj12eo-5dd56f754c-s57hd",
+            "Read": false,
+            "From": {
+                "Name": "",
+                "Address": "no-reply@notificaciones.local"
+            },
+            "To": [
+                {
+                    "Name": "",
+                    "Address": "cliente1@mailpit.test"
+                }
+            ],
+            "Cc": null,
+            "Bcc": null,
+            "ReplyTo": [],
+            "Subject": "Notificacion de factura",
+            "Created": "2026-12-19T18:29:36.694Z",
+            "Username": "",
+            "Tags": [],
+            "Size": 2654,
+            "Attachments": 1,
+            "Snippet": "Estimado(a) Cliente 1, Su factura No. 1 ya se encuentra disponible. Este es un mensaje automatico, por favor no responder."
+        }
+    ]
+}

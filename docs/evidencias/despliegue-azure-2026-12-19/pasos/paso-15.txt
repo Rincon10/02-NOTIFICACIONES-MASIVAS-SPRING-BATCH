@@ -1,0 +1,2 @@
+PS C:\proyectos\02-NOTIFICACIONES-MASIVAS-SPRING-BATCH> curl -s -o /dev/null -w HTTP %{http_code} -X DELETE https://mailpit.redbush-a66713c9.centralus.azurecontainerapps.io/api/v1/messages
+HTTP 200

@@ -1,0 +1,8 @@
+PS C:\proyectos\02-NOTIFICACIONES-MASIVAS-SPRING-BATCH> az acr repository list --name dnsstudentacr -o table
+Result
+--------------------
+batch-service-batch
+customer-service
+document-service
+generator-service
+notification-service

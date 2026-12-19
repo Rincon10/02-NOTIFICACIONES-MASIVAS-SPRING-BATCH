@@ -1,0 +1,1 @@
+PS C:\proyectos\02-NOTIFICACIONES-MASIVAS-SPRING-BATCH> docker tag batch-service-batch:1.0 dnsstudentacr.azurecr.io/batch-service-batch:1.0

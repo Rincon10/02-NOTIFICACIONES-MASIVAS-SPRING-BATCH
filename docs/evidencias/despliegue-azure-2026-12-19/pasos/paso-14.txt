@@ -1,0 +1,2 @@
+PS C:\proyectos\02-NOTIFICACIONES-MASIVAS-SPRING-BATCH> curl -s -X POST https://batch-service.redbush-a66713c9.centralus.azurecontainerapps.io/api/clients/seed?count=100&reset=true
+{"total":100,"inserted":100}

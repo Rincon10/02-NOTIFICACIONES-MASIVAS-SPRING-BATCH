@@ -1,0 +1,3 @@
+PS C:\proyectos\02-NOTIFICACIONES-MASIVAS-SPRING-BATCH> curl -s https://mailpit.redbush-a66713c9.centralus.azurecontainerapps.io/api/v1/info
+{"Version":"v1.35.1","LatestVersion":"v1.35.1","Database":"/tmp/mailpit-2480647316.db","DatabaseSize":405504,"Messages":100,"Unread":100,"Tags":{},"RuntimeStats":{"Uptime":284598,"Memory":17053960,"MessagesDeleted":0,"SMTPAccepted":100,"SMTPAcceptedSize":265183,"SMTPRejected":0,"SMTPIgnored":0}}
+

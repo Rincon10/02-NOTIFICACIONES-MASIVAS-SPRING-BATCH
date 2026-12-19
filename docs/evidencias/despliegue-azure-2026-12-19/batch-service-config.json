@@ -1,0 +1,89 @@
+{
+  "env": [
+    {
+      "name": "DB_HOST",
+      "value": "dns-student-pg.postgres.database.azure.com"
+    },
+    {
+      "name": "DB_PORT",
+      "value": "5432"
+    },
+    {
+      "name": "DB_NAME",
+      "value": "notifications"
+    },
+    {
+      "name": "DB_USER",
+      "value": "dnsadmin"
+    },
+    {
+      "name": "DB_PASSWORD",
+      "secretRef": "db-password"
+    },
+    {
+      "name": "DB_EXTRA_PARAMS",
+      "value": "?sslmode=require"
+    },
+    {
+      "name": "DB_POOL_SIZE",
+      "value": "20"
+    },
+    {
+      "name": "MAIL_HOST",
+      "value": "mailpit"
+    },
+    {
+      "name": "MAIL_PORT",
+      "value": "1025"
+    },
+    {
+      "name": "MAIL_SMTP_AUTH",
+      "value": "false"
+    },
+    {
+      "name": "MAIL_SMTP_STARTTLS_ENABLE",
+      "value": "false"
+    },
+    {
+      "name": "MAIL_FROM",
+      "value": "no-reply@notificaciones.local"
+    },
+    {
+      "name": "BATCH_GRID_SIZE",
+      "value": "4"
+    },
+    {
+      "name": "BATCH_MAX_THREADS",
+      "value": "8"
+    },
+    {
+      "name": "BATCH_CHUNK_SIZE",
+      "value": "100"
+    },
+    {
+      "name": "BATCH_MAIL_RETRY_LIMIT",
+      "value": "3"
+    },
+    {
+      "name": "BATCH_DOCUMENT_TYPE",
+      "value": "PDF"
+    }
+  ],
+  "escala": {
+    "cooldownPeriod": 300,
+    "maxReplicas": 1,
+    "minReplicas": 1,
+    "pollingInterval": 30,
+    "rules": null
+  },
+  "fqdn": "batch-service.redbush-a66713c9.centralus.azurecontainerapps.io",
+  "imagen": "dnsstudentacr.azurecr.io/batch-service-batch:1.0",
+  "nombre": "batch-service",
+  "recursos": {
+    "cpu": 0.5,
+    "ephemeralStorage": "2Gi",
+    "memory": "1Gi"
+  },
+  "region": "Central US",
+  "revision": "batch-service--euj12eo"
+}

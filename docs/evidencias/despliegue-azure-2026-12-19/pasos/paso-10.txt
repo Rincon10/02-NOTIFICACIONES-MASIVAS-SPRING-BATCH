@@ -1,0 +1,4 @@
+PS C:\proyectos\02-NOTIFICACIONES-MASIVAS-SPRING-BATCH> az containerapp show -g dns-student-rg -n mailpit --query {app:name, ui:properties.configuration.ingress.fqdn, puertoUI:properties.configuration.ingress.targetPort, smtp:properties.configuration.ingress.additionalPortMappings[0].exposedPort, replicasMin:properties.template.scale.minReplicas} -o table
+App      Ui                                                        PuertoUI    Smtp    ReplicasMin
+-------  --------------------------------------------------------  ----------  ------  -------------
+mailpit  mailpit.redbush-a66713c9.centralus.azurecontainerapps.io  8025        1025    1

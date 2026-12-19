@@ -1,0 +1,22 @@
+PS C:\proyectos\02-NOTIFICACIONES-MASIVAS-SPRING-BATCH> docker push dnsstudentacr.azurecr.io/batch-service-batch:1.0
+The push refers to repository [dnsstudentacr.azurecr.io/batch-service-batch]
+324049570cb5: Preparing
+c98fd790469f: Preparing
+222c26954350: Preparing
+f0632bcf3e87: Preparing
+a5906c871821: Preparing
+d37b13832143: Preparing
+2faec1a7ba56: Preparing
+3c7800c452bd: Preparing
+2faec1a7ba56: Waiting
+d37b13832143: Waiting
+3c7800c452bd: Waiting
+c98fd790469f: Pushed
+f0632bcf3e87: Pushed
+222c26954350: Pushed
+2faec1a7ba56: Pushed
+324049570cb5: Pushed
+a5906c871821: Pushed
+3c7800c452bd: Pushed
+d37b13832143: Pushed
+1.0: digest: sha256:0f1f1e4867ba1b676a84366a31014dd0fe3f8225ef3bb190e581c44b235493eb size: 1993
