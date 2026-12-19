@@ -82,6 +82,9 @@ Resultados de los cuatro tamaños (tiempos, capturas, logs): [evidencias/pruebas
 
 ## Redesplegar y apagar
 
+Estado actual (19-dic-2026, tras las pruebas): `batch-service` con `--min-replicas 0`. Con 0 réplicas la primera
+petición tarda en responder mientras arranca el contenedor; para las pruebas hay que volver a `--min-replicas 1`.
+
 ```bash
 # versión nueva
 docker build --no-cache -t batch-service-batch:1.1 -f batch-service/Dockerfile batch-service
@@ -91,6 +94,9 @@ az containerapp update -g dns-student-rg -n batch-service --image dnsstudentacr.
 
 # sin réplicas para no consumir crédito
 az containerapp update -g dns-student-rg -n batch-service --min-replicas 0
+
+# volver a encenderla antes de una prueba (1 réplica fija: ver LIMITACIONES-ESCALADO.md)
+az containerapp update -g dns-student-rg -n batch-service --min-replicas 1 --max-replicas 1
 ```
 
 ## Escalado horizontal (N3)

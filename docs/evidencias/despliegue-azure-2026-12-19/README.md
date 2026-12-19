@@ -26,6 +26,7 @@ a la derecha, Mailpit con los 100 correos con su factura adjunta.
 | Archivo | Contenido |
 |---|---|
 | `ejecucion-100-prueba-inicial.png` | Captura del job 2: portal de Azure, log del contenedor y Mailpit con los 100 correos |
+| `apagado-min-replicas-0.txt` | Al terminar las pruebas: `--min-replicas 0` para no consumir crédito (la app sigue desplegada) |
 | `pasos/paso-NN.txt` | Salida completa de cada comando del despliegue, tal como la imprimió la terminal |
 | `capturas/paso-NN.png` | Captura de cada paso (las mismas del Word) |
 | `batch-service-console.log` | Log del contenedor descargado de Azure (`az containerapp logs show --type console`), sin editar: arranque, conexión a PostgreSQL y los dos jobs |

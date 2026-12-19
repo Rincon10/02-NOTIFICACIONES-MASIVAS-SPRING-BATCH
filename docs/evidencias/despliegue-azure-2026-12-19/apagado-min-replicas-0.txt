@@ -1,0 +1,4 @@
+$ az containerapp update -g dns-student-rg -n batch-service --min-replicas 0 --max-replicas 1
+App            Estado     ReplicasMin    ReplicasMax    Revision
+-------------  ---------  -------------  -------------  ----------------------
+batch-service  Succeeded  0              1              batch-service--0000001
