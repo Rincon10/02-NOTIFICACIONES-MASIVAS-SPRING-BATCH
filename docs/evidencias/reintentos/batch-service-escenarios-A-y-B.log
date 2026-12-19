@@ -1,0 +1,457 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.0)
+
+2026-12-18T19:08:31.988-05:00  INFO 12976 --- [batch-service] [           main] c.e.e.c.d.b.BatchServiceApplication      : Starting BatchServiceApplication v0.0.1-SNAPSHOT using Java 21.0.1 with PID 12976 (C:\proyectos\02-NOTIFICACIONES-MASIVAS-SPRING-BATCH\batch-service\target\batch-service-0.0.1-SNAPSHOT.jar started by usuario in <repo>)
+2026-12-18T19:08:31.998-05:00  INFO 12976 --- [batch-service] [           main] c.e.e.c.d.b.BatchServiceApplication      : The following 1 profile is active: "h2"
+2026-12-18T19:08:35.570-05:00  INFO 12976 --- [batch-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8081 (http)
+2026-12-18T19:08:35.606-05:00  INFO 12976 --- [batch-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-18T19:08:35.606-05:00  INFO 12976 --- [batch-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.33]
+2026-12-18T19:08:35.663-05:00  INFO 12976 --- [batch-service] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-18T19:08:35.663-05:00  INFO 12976 --- [batch-service] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 3519 ms
+2026-12-18T19:08:35.962-05:00  INFO 12976 --- [batch-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-18T19:08:36.472-05:00  INFO 12976 --- [batch-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:notifications user=SA
+2026-12-18T19:08:36.478-05:00  INFO 12976 --- [batch-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-18T19:08:36.496-05:00  INFO 12976 --- [batch-service] [           main] o.s.b.a.h2.H2ConsoleAutoConfiguration    : H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:notifications'
+2026-12-18T19:08:38.485-05:00  INFO 12976 --- [batch-service] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 4 endpoints beneath base path '/actuator'
+2026-12-18T19:08:38.639-05:00  INFO 12976 --- [batch-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8081 (http) with context path '/'
+2026-12-18T19:08:38.668-05:00  INFO 12976 --- [batch-service] [           main] c.e.e.c.d.b.BatchServiceApplication      : Started BatchServiceApplication in 7.77 seconds (process running for 8.872)
+2026-12-18T19:08:39.076-05:00  INFO 12976 --- [batch-service] [nio-8081-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-18T19:08:39.078-05:00  INFO 12976 --- [batch-service] [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-18T19:08:39.080-05:00  INFO 12976 --- [batch-service] [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2026-12-18T19:08:39.733-05:00  INFO 12976 --- [batch-service] [          job-1] o.s.b.c.l.s.TaskExecutorJobLauncher      : Job: [SimpleJob: [name=notificationJob]] launched with the following parameters: [{'maxId':'{value=10, type=class java.lang.Long, identifying=true}','gridSize':'{value=1, type=class java.lang.Long, identifying=true}','minId':'{value=1, type=class java.lang.Long, identifying=true}','documentType':'{value=PDF, type=class java.lang.String, identifying=true}','run.id':'{value=413c255c-6655-4b16-bb7d-8288b991947a, type=class java.lang.String, identifying=true}'}]
+2026-12-18T19:08:39.756-05:00  WARN 12976 --- [batch-service] [          job-1] i.m.p.PrometheusMeterRegistry            : The meter (MeterId{name='spring.batch.job.active', tags=[tag(spring.batch.job.name=notificationJob),tag(spring.batch.job.status=UNKNOWN)]}) registration has failed: Prometheus requires that all meters with the same name have the same set of tag keys. There is already an existing meter named 'spring.batch.job.active' containing tag keys [spring.batch.job.active.name]. The meter you are attempting to register has keys [spring.batch.job.name, spring.batch.job.status]. Note that subsequent logs will be logged at debug level.
+2026-12-18T19:08:39.786-05:00  INFO 12976 --- [batch-service] [          job-1] o.s.batch.core.job.SimpleStepHandler     : Executing step: [notificationManagerStep]
+2026-12-18T19:08:39.931-05:00 DEBUG 12976 --- [batch-service] [    partition-1] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:08:39.990-05:00 DEBUG 12976 --- [batch-service] [    partition-1] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:08:39.992-05:00 DEBUG 12976 --- [batch-service] [    partition-1] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:08:39.995-05:00 DEBUG 12976 --- [batch-service] [    partition-1] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:08:39.997-05:00 DEBUG 12976 --- [batch-service] [    partition-1] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:08:39.998-05:00 DEBUG 12976 --- [batch-service] [    partition-1] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:08:40.000-05:00 DEBUG 12976 --- [batch-service] [    partition-1] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:08:40.000-05:00 DEBUG 12976 --- [batch-service] [    partition-1] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:08:40.000-05:00 DEBUG 12976 --- [batch-service] [    partition-1] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:08:40.004-05:00 DEBUG 12976 --- [batch-service] [    partition-1] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:08:40.008-05:00 DEBUG 12976 --- [batch-service] [    partition-1] o.s.b.c.s.i.FaultTolerantChunkProcessor  : Attempting to write: [items=[Client[id=1, name=Cliente 1, email=cliente1@mailpit.test], Client[id=2, name=Cliente 2, email=cliente2@mailpit.test], Client[id=3, name=Cliente 3, email=cliente3@mailpit.test], Client[id=4, name=Cliente 4, email=cliente4@mailpit.test], Client[id=5, name=Cliente 5, email=cliente5@mailpit.test], Client[id=6, name=Cliente 6, email=cliente6@mailpit.test], Client[id=7, name=Cliente 7, email=cliente7@mailpit.test], Client[id=8, name=Cliente 8, email=cliente8@mailpit.test], Client[id=9, name=Cliente 9, email=cliente9@mailpit.test], Client[id=10, name=Cliente 10, email=cliente10@mailpit.test]], skips=[]]
+2026-12-18T19:08:40.008-05:00 DEBUG 12976 --- [batch-service] [    partition-1] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:08:40.168-05:00 DEBUG 12976 --- [batch-service] [    partition-1] o.s.r.backoff.ExponentialBackOffPolicy   : Sleeping for 500
+2026-12-18T19:08:40.673-05:00 DEBUG 12976 --- [batch-service] [    partition-1] o.s.retry.support.RetryTemplate          : Checking for rethrow: count=1
+2026-12-18T19:08:40.678-05:00 DEBUG 12976 --- [batch-service] [    partition-1] o.s.retry.support.RetryTemplate          : Rethrow in retry for policy: count=1
+2026-12-18T19:08:40.678-05:00 DEBUG 12976 --- [batch-service] [    partition-1] o.s.b.c.s.i.SimpleRetryExceptionHandler  : Handled non-fatal exception
+
+org.springframework.mail.MailSendException: Mail server connection failed. Failed messages: jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+; jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+; jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+; jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+; jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+; jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+; jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+; jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+; jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+; jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+
+	at org.springframework.mail.javamail.JavaMailSenderImpl.doSend(JavaMailSenderImpl.java:410) ~[spring-context-support-6.2.0.jar!/:6.2.0]
+	at org.springframework.mail.javamail.JavaMailSenderImpl.send(JavaMailSenderImpl.java:350) ~[spring-context-support-6.2.0.jar!/:6.2.0]
+	at com.escuelaing.edu.co.distribuited_systems.batch_service.job.SmtpEmailItemWriter.write(SmtpEmailItemWriter.java:40) ~[!/:0.0.1-SNAPSHOT]
+	at org.springframework.batch.core.step.item.SimpleChunkProcessor.writeItems(SimpleChunkProcessor.java:203) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.step.item.SimpleChunkProcessor.doWrite(SimpleChunkProcessor.java:170) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.step.item.FaultTolerantChunkProcessor.lambda$write$2(FaultTolerantChunkProcessor.java:331) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.retry.support.RetryTemplate.doExecute(RetryTemplate.java:357) ~[spring-retry-2.0.10.jar!/:na]
+	at org.springframework.retry.support.RetryTemplate.execute(RetryTemplate.java:276) ~[spring-retry-2.0.10.jar!/:na]
+	at org.springframework.batch.core.step.item.BatchRetryTemplate.execute(BatchRetryTemplate.java:216) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.step.item.FaultTolerantChunkProcessor.write(FaultTolerantChunkProcessor.java:414) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.step.item.SimpleChunkProcessor.process(SimpleChunkProcessor.java:227) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.step.item.ChunkOrientedTasklet.execute(ChunkOrientedTasklet.java:75) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.step.tasklet.TaskletStep$ChunkTransactionCallback.doInTransaction(TaskletStep.java:383) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.step.tasklet.TaskletStep$ChunkTransactionCallback.doInTransaction(TaskletStep.java:307) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.transaction.support.TransactionTemplate.execute(TransactionTemplate.java:140) ~[spring-tx-6.2.0.jar!/:6.2.0]
+	at org.springframework.batch.core.step.tasklet.TaskletStep$2.doInChunkContext(TaskletStep.java:250) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.scope.context.StepContextRepeatCallback.doInIteration(StepContextRepeatCallback.java:82) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.repeat.support.RepeatTemplate.getNextResult(RepeatTemplate.java:369) ~[spring-batch-infrastructure-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.repeat.support.RepeatTemplate.executeInternal(RepeatTemplate.java:206) ~[spring-batch-infrastructure-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.repeat.support.RepeatTemplate.iterate(RepeatTemplate.java:140) ~[spring-batch-infrastructure-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.step.tasklet.TaskletStep.doExecute(TaskletStep.java:235) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.step.AbstractStep.execute(AbstractStep.java:230) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.partition.support.TaskExecutorPartitionHandler.lambda$createTask$0(TaskExecutorPartitionHandler.java:132) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:1583) ~[na:na]
+Caused by: jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+
+	at org.eclipse.angus.mail.smtp.SMTPTransport.openServer(SMTPTransport.java:2231) ~[jakarta.mail-2.0.3.jar!/:na]
+	at org.eclipse.angus.mail.smtp.SMTPTransport.protocolConnect(SMTPTransport.java:729) ~[jakarta.mail-2.0.3.jar!/:na]
+	at jakarta.mail.Service.connect(Service.java:345) ~[jakarta.mail-2.0.3.jar!/:na]
+	at org.springframework.mail.javamail.JavaMailSenderImpl.connectTransport(JavaMailSenderImpl.java:480) ~[spring-context-support-6.2.0.jar!/:6.2.0]
+	at org.springframework.mail.javamail.JavaMailSenderImpl.doSend(JavaMailSenderImpl.java:399) ~[spring-context-support-6.2.0.jar!/:6.2.0]
+	... 26 common frames omitted
+
+2026-12-18T19:08:40.678-05:00 DEBUG 12976 --- [batch-service] [    partition-1] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:08:40.685-05:00 DEBUG 12976 --- [batch-service] [    partition-1] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:08:40.685-05:00 DEBUG 12976 --- [batch-service] [    partition-1] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:08:40.685-05:00 DEBUG 12976 --- [batch-service] [    partition-1] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:08:40.689-05:00 DEBUG 12976 --- [batch-service] [    partition-1] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:08:40.689-05:00 DEBUG 12976 --- [batch-service] [    partition-1] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:08:40.690-05:00 DEBUG 12976 --- [batch-service] [    partition-1] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:08:40.690-05:00 DEBUG 12976 --- [batch-service] [    partition-1] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:08:40.690-05:00 DEBUG 12976 --- [batch-service] [    partition-1] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:08:40.690-05:00 DEBUG 12976 --- [batch-service] [    partition-1] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:08:40.690-05:00 DEBUG 12976 --- [batch-service] [    partition-1] o.s.b.c.s.i.FaultTolerantChunkProcessor  : Attempting to write: [items=[Client[id=1, name=Cliente 1, email=cliente1@mailpit.test], Client[id=2, name=Cliente 2, email=cliente2@mailpit.test], Client[id=3, name=Cliente 3, email=cliente3@mailpit.test], Client[id=4, name=Cliente 4, email=cliente4@mailpit.test], Client[id=5, name=Cliente 5, email=cliente5@mailpit.test], Client[id=6, name=Cliente 6, email=cliente6@mailpit.test], Client[id=7, name=Cliente 7, email=cliente7@mailpit.test], Client[id=8, name=Cliente 8, email=cliente8@mailpit.test], Client[id=9, name=Cliente 9, email=cliente9@mailpit.test], Client[id=10, name=Cliente 10, email=cliente10@mailpit.test]], skips=[]]
+2026-12-18T19:08:40.690-05:00 DEBUG 12976 --- [batch-service] [    partition-1] o.s.retry.support.RetryTemplate          : Retry: count=1
+2026-12-18T19:08:40.716-05:00 DEBUG 12976 --- [batch-service] [    partition-1] o.s.r.backoff.ExponentialBackOffPolicy   : Sleeping for 1000
+2026-12-18T19:08:41.729-05:00 DEBUG 12976 --- [batch-service] [    partition-1] o.s.retry.support.RetryTemplate          : Checking for rethrow: count=2
+2026-12-18T19:08:41.733-05:00 DEBUG 12976 --- [batch-service] [    partition-1] o.s.retry.support.RetryTemplate          : Rethrow in retry for policy: count=2
+2026-12-18T19:08:41.733-05:00 DEBUG 12976 --- [batch-service] [    partition-1] o.s.b.c.s.i.SimpleRetryExceptionHandler  : Handled non-fatal exception
+
+org.springframework.mail.MailSendException: Mail server connection failed. Failed messages: jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+; jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+; jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+; jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+; jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+; jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+; jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+; jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+; jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+; jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+
+	at org.springframework.mail.javamail.JavaMailSenderImpl.doSend(JavaMailSenderImpl.java:410) ~[spring-context-support-6.2.0.jar!/:6.2.0]
+	at org.springframework.mail.javamail.JavaMailSenderImpl.send(JavaMailSenderImpl.java:350) ~[spring-context-support-6.2.0.jar!/:6.2.0]
+	at com.escuelaing.edu.co.distribuited_systems.batch_service.job.SmtpEmailItemWriter.write(SmtpEmailItemWriter.java:40) ~[!/:0.0.1-SNAPSHOT]
+	at org.springframework.batch.core.step.item.SimpleChunkProcessor.writeItems(SimpleChunkProcessor.java:203) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.step.item.SimpleChunkProcessor.doWrite(SimpleChunkProcessor.java:170) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.step.item.FaultTolerantChunkProcessor.lambda$write$2(FaultTolerantChunkProcessor.java:331) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.retry.support.RetryTemplate.doExecute(RetryTemplate.java:357) ~[spring-retry-2.0.10.jar!/:na]
+	at org.springframework.retry.support.RetryTemplate.execute(RetryTemplate.java:276) ~[spring-retry-2.0.10.jar!/:na]
+	at org.springframework.batch.core.step.item.BatchRetryTemplate.execute(BatchRetryTemplate.java:216) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.step.item.FaultTolerantChunkProcessor.write(FaultTolerantChunkProcessor.java:414) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.step.item.SimpleChunkProcessor.process(SimpleChunkProcessor.java:227) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.step.item.ChunkOrientedTasklet.execute(ChunkOrientedTasklet.java:75) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.step.tasklet.TaskletStep$ChunkTransactionCallback.doInTransaction(TaskletStep.java:383) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.step.tasklet.TaskletStep$ChunkTransactionCallback.doInTransaction(TaskletStep.java:307) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.transaction.support.TransactionTemplate.execute(TransactionTemplate.java:140) ~[spring-tx-6.2.0.jar!/:6.2.0]
+	at org.springframework.batch.core.step.tasklet.TaskletStep$2.doInChunkContext(TaskletStep.java:250) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.scope.context.StepContextRepeatCallback.doInIteration(StepContextRepeatCallback.java:82) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.repeat.support.RepeatTemplate.getNextResult(RepeatTemplate.java:369) ~[spring-batch-infrastructure-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.repeat.support.RepeatTemplate.executeInternal(RepeatTemplate.java:206) ~[spring-batch-infrastructure-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.repeat.support.RepeatTemplate.iterate(RepeatTemplate.java:140) ~[spring-batch-infrastructure-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.step.tasklet.TaskletStep.doExecute(TaskletStep.java:235) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.step.AbstractStep.execute(AbstractStep.java:230) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.partition.support.TaskExecutorPartitionHandler.lambda$createTask$0(TaskExecutorPartitionHandler.java:132) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:1583) ~[na:na]
+Caused by: jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+
+	at org.eclipse.angus.mail.smtp.SMTPTransport.openServer(SMTPTransport.java:2231) ~[jakarta.mail-2.0.3.jar!/:na]
+	at org.eclipse.angus.mail.smtp.SMTPTransport.protocolConnect(SMTPTransport.java:729) ~[jakarta.mail-2.0.3.jar!/:na]
+	at jakarta.mail.Service.connect(Service.java:345) ~[jakarta.mail-2.0.3.jar!/:na]
+	at org.springframework.mail.javamail.JavaMailSenderImpl.connectTransport(JavaMailSenderImpl.java:480) ~[spring-context-support-6.2.0.jar!/:6.2.0]
+	at org.springframework.mail.javamail.JavaMailSenderImpl.doSend(JavaMailSenderImpl.java:399) ~[spring-context-support-6.2.0.jar!/:6.2.0]
+	... 26 common frames omitted
+
+2026-12-18T19:08:41.736-05:00 DEBUG 12976 --- [batch-service] [    partition-1] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:08:41.736-05:00 DEBUG 12976 --- [batch-service] [    partition-1] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:08:41.738-05:00 DEBUG 12976 --- [batch-service] [    partition-1] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:08:41.738-05:00 DEBUG 12976 --- [batch-service] [    partition-1] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:08:41.738-05:00 DEBUG 12976 --- [batch-service] [    partition-1] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:08:41.740-05:00 DEBUG 12976 --- [batch-service] [    partition-1] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:08:41.740-05:00 DEBUG 12976 --- [batch-service] [    partition-1] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:08:41.740-05:00 DEBUG 12976 --- [batch-service] [    partition-1] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:08:41.740-05:00 DEBUG 12976 --- [batch-service] [    partition-1] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:08:41.740-05:00 DEBUG 12976 --- [batch-service] [    partition-1] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:08:41.740-05:00 DEBUG 12976 --- [batch-service] [    partition-1] o.s.b.c.s.i.FaultTolerantChunkProcessor  : Attempting to write: [items=[Client[id=1, name=Cliente 1, email=cliente1@mailpit.test], Client[id=2, name=Cliente 2, email=cliente2@mailpit.test], Client[id=3, name=Cliente 3, email=cliente3@mailpit.test], Client[id=4, name=Cliente 4, email=cliente4@mailpit.test], Client[id=5, name=Cliente 5, email=cliente5@mailpit.test], Client[id=6, name=Cliente 6, email=cliente6@mailpit.test], Client[id=7, name=Cliente 7, email=cliente7@mailpit.test], Client[id=8, name=Cliente 8, email=cliente8@mailpit.test], Client[id=9, name=Cliente 9, email=cliente9@mailpit.test], Client[id=10, name=Cliente 10, email=cliente10@mailpit.test]], skips=[]]
+2026-12-18T19:08:41.740-05:00 DEBUG 12976 --- [batch-service] [    partition-1] o.s.retry.support.RetryTemplate          : Retry: count=2
+2026-12-18T19:08:41.860-05:00 DEBUG 12976 --- [batch-service] [    partition-1] o.s.b.c.step.item.ChunkOrientedTasklet   : Inputs not busy, ended: true
+2026-12-18T19:08:41.865-05:00  INFO 12976 --- [batch-service] [    partition-1] o.s.batch.core.step.AbstractStep         : Step: [notificationWorkerStep:partition0] executed in 1s996ms
+2026-12-18T19:08:41.868-05:00  INFO 12976 --- [batch-service] [          job-1] o.s.batch.core.step.AbstractStep         : Step: [notificationManagerStep] executed in 2s80ms
+2026-12-18T19:08:41.873-05:00  INFO 12976 --- [batch-service] [          job-1] o.s.b.c.l.s.TaskExecutorJobLauncher      : Job: [SimpleJob: [name=notificationJob]] completed with the following parameters: [{'maxId':'{value=10, type=class java.lang.Long, identifying=true}','gridSize':'{value=1, type=class java.lang.Long, identifying=true}','minId':'{value=1, type=class java.lang.Long, identifying=true}','documentType':'{value=PDF, type=class java.lang.String, identifying=true}','run.id':'{value=413c255c-6655-4b16-bb7d-8288b991947a, type=class java.lang.String, identifying=true}'}] and the following status: [COMPLETED] in 2s115ms
+2026-12-18T19:09:10.935-05:00  INFO 12976 --- [batch-service] [          job-2] o.s.b.c.l.s.TaskExecutorJobLauncher      : Job: [SimpleJob: [name=notificationJob]] launched with the following parameters: [{'maxId':'{value=10, type=class java.lang.Long, identifying=true}','gridSize':'{value=1, type=class java.lang.Long, identifying=true}','minId':'{value=1, type=class java.lang.Long, identifying=true}','documentType':'{value=PDF, type=class java.lang.String, identifying=true}','run.id':'{value=9c6a25b6-aeb6-4d98-aa66-823af1c1e423, type=class java.lang.String, identifying=true}'}]
+2026-12-18T19:09:10.940-05:00  INFO 12976 --- [batch-service] [          job-2] o.s.batch.core.job.SimpleStepHandler     : Executing step: [notificationManagerStep]
+2026-12-18T19:09:10.949-05:00 DEBUG 12976 --- [batch-service] [    partition-2] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:09:10.951-05:00 DEBUG 12976 --- [batch-service] [    partition-2] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:09:10.951-05:00 DEBUG 12976 --- [batch-service] [    partition-2] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:09:10.952-05:00 DEBUG 12976 --- [batch-service] [    partition-2] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:09:10.953-05:00 DEBUG 12976 --- [batch-service] [    partition-2] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:09:10.953-05:00 DEBUG 12976 --- [batch-service] [    partition-2] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:09:10.954-05:00 DEBUG 12976 --- [batch-service] [    partition-2] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:09:10.955-05:00 DEBUG 12976 --- [batch-service] [    partition-2] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:09:10.957-05:00 DEBUG 12976 --- [batch-service] [    partition-2] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:09:10.958-05:00 DEBUG 12976 --- [batch-service] [    partition-2] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:09:10.958-05:00 DEBUG 12976 --- [batch-service] [    partition-2] o.s.b.c.s.i.FaultTolerantChunkProcessor  : Attempting to write: [items=[Client[id=1, name=Cliente 1, email=cliente1@mailpit.test], Client[id=2, name=Cliente 2, email=cliente2@mailpit.test], Client[id=3, name=Cliente 3, email=cliente3@mailpit.test], Client[id=4, name=Cliente 4, email=cliente4@mailpit.test], Client[id=5, name=Cliente 5, email=cliente5@mailpit.test], Client[id=6, name=Cliente 6, email=cliente6@mailpit.test], Client[id=7, name=Cliente 7, email=cliente7@mailpit.test], Client[id=8, name=Cliente 8, email=cliente8@mailpit.test], Client[id=9, name=Cliente 9, email=cliente9@mailpit.test], Client[id=10, name=Cliente 10, email=cliente10@mailpit.test]], skips=[]]
+2026-12-18T19:09:10.958-05:00 DEBUG 12976 --- [batch-service] [    partition-2] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:09:10.978-05:00 DEBUG 12976 --- [batch-service] [    partition-2] o.s.r.backoff.ExponentialBackOffPolicy   : Sleeping for 500
+2026-12-18T19:09:11.481-05:00 DEBUG 12976 --- [batch-service] [    partition-2] o.s.retry.support.RetryTemplate          : Checking for rethrow: count=1
+2026-12-18T19:09:11.485-05:00 DEBUG 12976 --- [batch-service] [    partition-2] o.s.retry.support.RetryTemplate          : Rethrow in retry for policy: count=1
+2026-12-18T19:09:11.486-05:00 DEBUG 12976 --- [batch-service] [    partition-2] o.s.b.c.s.i.SimpleRetryExceptionHandler  : Handled non-fatal exception
+
+org.springframework.mail.MailSendException: Mail server connection failed. Failed messages: jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+; jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+; jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+; jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+; jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+; jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+; jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+; jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+; jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+; jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+
+	at org.springframework.mail.javamail.JavaMailSenderImpl.doSend(JavaMailSenderImpl.java:410) ~[spring-context-support-6.2.0.jar!/:6.2.0]
+	at org.springframework.mail.javamail.JavaMailSenderImpl.send(JavaMailSenderImpl.java:350) ~[spring-context-support-6.2.0.jar!/:6.2.0]
+	at com.escuelaing.edu.co.distribuited_systems.batch_service.job.SmtpEmailItemWriter.write(SmtpEmailItemWriter.java:40) ~[!/:0.0.1-SNAPSHOT]
+	at org.springframework.batch.core.step.item.SimpleChunkProcessor.writeItems(SimpleChunkProcessor.java:203) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.step.item.SimpleChunkProcessor.doWrite(SimpleChunkProcessor.java:170) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.step.item.FaultTolerantChunkProcessor.lambda$write$2(FaultTolerantChunkProcessor.java:331) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.retry.support.RetryTemplate.doExecute(RetryTemplate.java:357) ~[spring-retry-2.0.10.jar!/:na]
+	at org.springframework.retry.support.RetryTemplate.execute(RetryTemplate.java:276) ~[spring-retry-2.0.10.jar!/:na]
+	at org.springframework.batch.core.step.item.BatchRetryTemplate.execute(BatchRetryTemplate.java:216) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.step.item.FaultTolerantChunkProcessor.write(FaultTolerantChunkProcessor.java:414) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.step.item.SimpleChunkProcessor.process(SimpleChunkProcessor.java:227) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.step.item.ChunkOrientedTasklet.execute(ChunkOrientedTasklet.java:75) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.step.tasklet.TaskletStep$ChunkTransactionCallback.doInTransaction(TaskletStep.java:383) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.step.tasklet.TaskletStep$ChunkTransactionCallback.doInTransaction(TaskletStep.java:307) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.transaction.support.TransactionTemplate.execute(TransactionTemplate.java:140) ~[spring-tx-6.2.0.jar!/:6.2.0]
+	at org.springframework.batch.core.step.tasklet.TaskletStep$2.doInChunkContext(TaskletStep.java:250) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.scope.context.StepContextRepeatCallback.doInIteration(StepContextRepeatCallback.java:82) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.repeat.support.RepeatTemplate.getNextResult(RepeatTemplate.java:369) ~[spring-batch-infrastructure-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.repeat.support.RepeatTemplate.executeInternal(RepeatTemplate.java:206) ~[spring-batch-infrastructure-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.repeat.support.RepeatTemplate.iterate(RepeatTemplate.java:140) ~[spring-batch-infrastructure-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.step.tasklet.TaskletStep.doExecute(TaskletStep.java:235) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.step.AbstractStep.execute(AbstractStep.java:230) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.partition.support.TaskExecutorPartitionHandler.lambda$createTask$0(TaskExecutorPartitionHandler.java:132) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:1583) ~[na:na]
+Caused by: jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+
+	at org.eclipse.angus.mail.smtp.SMTPTransport.openServer(SMTPTransport.java:2231) ~[jakarta.mail-2.0.3.jar!/:na]
+	at org.eclipse.angus.mail.smtp.SMTPTransport.protocolConnect(SMTPTransport.java:729) ~[jakarta.mail-2.0.3.jar!/:na]
+	at jakarta.mail.Service.connect(Service.java:345) ~[jakarta.mail-2.0.3.jar!/:na]
+	at org.springframework.mail.javamail.JavaMailSenderImpl.connectTransport(JavaMailSenderImpl.java:480) ~[spring-context-support-6.2.0.jar!/:6.2.0]
+	at org.springframework.mail.javamail.JavaMailSenderImpl.doSend(JavaMailSenderImpl.java:399) ~[spring-context-support-6.2.0.jar!/:6.2.0]
+	... 26 common frames omitted
+
+2026-12-18T19:09:11.486-05:00 DEBUG 12976 --- [batch-service] [    partition-2] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:09:11.486-05:00 DEBUG 12976 --- [batch-service] [    partition-2] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:09:11.486-05:00 DEBUG 12976 --- [batch-service] [    partition-2] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:09:11.488-05:00 DEBUG 12976 --- [batch-service] [    partition-2] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:09:11.489-05:00 DEBUG 12976 --- [batch-service] [    partition-2] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:09:11.491-05:00 DEBUG 12976 --- [batch-service] [    partition-2] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:09:11.491-05:00 DEBUG 12976 --- [batch-service] [    partition-2] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:09:11.492-05:00 DEBUG 12976 --- [batch-service] [    partition-2] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:09:11.492-05:00 DEBUG 12976 --- [batch-service] [    partition-2] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:09:11.493-05:00 DEBUG 12976 --- [batch-service] [    partition-2] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:09:11.493-05:00 DEBUG 12976 --- [batch-service] [    partition-2] o.s.b.c.s.i.FaultTolerantChunkProcessor  : Attempting to write: [items=[Client[id=1, name=Cliente 1, email=cliente1@mailpit.test], Client[id=2, name=Cliente 2, email=cliente2@mailpit.test], Client[id=3, name=Cliente 3, email=cliente3@mailpit.test], Client[id=4, name=Cliente 4, email=cliente4@mailpit.test], Client[id=5, name=Cliente 5, email=cliente5@mailpit.test], Client[id=6, name=Cliente 6, email=cliente6@mailpit.test], Client[id=7, name=Cliente 7, email=cliente7@mailpit.test], Client[id=8, name=Cliente 8, email=cliente8@mailpit.test], Client[id=9, name=Cliente 9, email=cliente9@mailpit.test], Client[id=10, name=Cliente 10, email=cliente10@mailpit.test]], skips=[]]
+2026-12-18T19:09:11.494-05:00 DEBUG 12976 --- [batch-service] [    partition-2] o.s.retry.support.RetryTemplate          : Retry: count=1
+2026-12-18T19:09:11.509-05:00 DEBUG 12976 --- [batch-service] [    partition-2] o.s.r.backoff.ExponentialBackOffPolicy   : Sleeping for 1000
+2026-12-18T19:09:12.522-05:00 DEBUG 12976 --- [batch-service] [    partition-2] o.s.retry.support.RetryTemplate          : Checking for rethrow: count=2
+2026-12-18T19:09:12.529-05:00 DEBUG 12976 --- [batch-service] [    partition-2] o.s.retry.support.RetryTemplate          : Rethrow in retry for policy: count=2
+2026-12-18T19:09:12.530-05:00 DEBUG 12976 --- [batch-service] [    partition-2] o.s.b.c.s.i.SimpleRetryExceptionHandler  : Handled non-fatal exception
+
+org.springframework.mail.MailSendException: Mail server connection failed. Failed messages: jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+; jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+; jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+; jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+; jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+; jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+; jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+; jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+; jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+; jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+
+	at org.springframework.mail.javamail.JavaMailSenderImpl.doSend(JavaMailSenderImpl.java:410) ~[spring-context-support-6.2.0.jar!/:6.2.0]
+	at org.springframework.mail.javamail.JavaMailSenderImpl.send(JavaMailSenderImpl.java:350) ~[spring-context-support-6.2.0.jar!/:6.2.0]
+	at com.escuelaing.edu.co.distribuited_systems.batch_service.job.SmtpEmailItemWriter.write(SmtpEmailItemWriter.java:40) ~[!/:0.0.1-SNAPSHOT]
+	at org.springframework.batch.core.step.item.SimpleChunkProcessor.writeItems(SimpleChunkProcessor.java:203) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.step.item.SimpleChunkProcessor.doWrite(SimpleChunkProcessor.java:170) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.step.item.FaultTolerantChunkProcessor.lambda$write$2(FaultTolerantChunkProcessor.java:331) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.retry.support.RetryTemplate.doExecute(RetryTemplate.java:357) ~[spring-retry-2.0.10.jar!/:na]
+	at org.springframework.retry.support.RetryTemplate.execute(RetryTemplate.java:276) ~[spring-retry-2.0.10.jar!/:na]
+	at org.springframework.batch.core.step.item.BatchRetryTemplate.execute(BatchRetryTemplate.java:216) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.step.item.FaultTolerantChunkProcessor.write(FaultTolerantChunkProcessor.java:414) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.step.item.SimpleChunkProcessor.process(SimpleChunkProcessor.java:227) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.step.item.ChunkOrientedTasklet.execute(ChunkOrientedTasklet.java:75) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.step.tasklet.TaskletStep$ChunkTransactionCallback.doInTransaction(TaskletStep.java:383) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.step.tasklet.TaskletStep$ChunkTransactionCallback.doInTransaction(TaskletStep.java:307) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.transaction.support.TransactionTemplate.execute(TransactionTemplate.java:140) ~[spring-tx-6.2.0.jar!/:6.2.0]
+	at org.springframework.batch.core.step.tasklet.TaskletStep$2.doInChunkContext(TaskletStep.java:250) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.scope.context.StepContextRepeatCallback.doInIteration(StepContextRepeatCallback.java:82) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.repeat.support.RepeatTemplate.getNextResult(RepeatTemplate.java:369) ~[spring-batch-infrastructure-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.repeat.support.RepeatTemplate.executeInternal(RepeatTemplate.java:206) ~[spring-batch-infrastructure-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.repeat.support.RepeatTemplate.iterate(RepeatTemplate.java:140) ~[spring-batch-infrastructure-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.step.tasklet.TaskletStep.doExecute(TaskletStep.java:235) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.step.AbstractStep.execute(AbstractStep.java:230) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.partition.support.TaskExecutorPartitionHandler.lambda$createTask$0(TaskExecutorPartitionHandler.java:132) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:1583) ~[na:na]
+Caused by: jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+
+	at org.eclipse.angus.mail.smtp.SMTPTransport.openServer(SMTPTransport.java:2231) ~[jakarta.mail-2.0.3.jar!/:na]
+	at org.eclipse.angus.mail.smtp.SMTPTransport.protocolConnect(SMTPTransport.java:729) ~[jakarta.mail-2.0.3.jar!/:na]
+	at jakarta.mail.Service.connect(Service.java:345) ~[jakarta.mail-2.0.3.jar!/:na]
+	at org.springframework.mail.javamail.JavaMailSenderImpl.connectTransport(JavaMailSenderImpl.java:480) ~[spring-context-support-6.2.0.jar!/:6.2.0]
+	at org.springframework.mail.javamail.JavaMailSenderImpl.doSend(JavaMailSenderImpl.java:399) ~[spring-context-support-6.2.0.jar!/:6.2.0]
+	... 26 common frames omitted
+
+2026-12-18T19:09:12.533-05:00 DEBUG 12976 --- [batch-service] [    partition-2] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:09:12.533-05:00 DEBUG 12976 --- [batch-service] [    partition-2] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:09:12.534-05:00 DEBUG 12976 --- [batch-service] [    partition-2] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:09:12.535-05:00 DEBUG 12976 --- [batch-service] [    partition-2] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:09:12.535-05:00 DEBUG 12976 --- [batch-service] [    partition-2] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:09:12.536-05:00 DEBUG 12976 --- [batch-service] [    partition-2] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:09:12.536-05:00 DEBUG 12976 --- [batch-service] [    partition-2] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:09:12.537-05:00 DEBUG 12976 --- [batch-service] [    partition-2] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:09:12.537-05:00 DEBUG 12976 --- [batch-service] [    partition-2] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:09:12.538-05:00 DEBUG 12976 --- [batch-service] [    partition-2] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:09:12.539-05:00 DEBUG 12976 --- [batch-service] [    partition-2] o.s.b.c.s.i.FaultTolerantChunkProcessor  : Attempting to write: [items=[Client[id=1, name=Cliente 1, email=cliente1@mailpit.test], Client[id=2, name=Cliente 2, email=cliente2@mailpit.test], Client[id=3, name=Cliente 3, email=cliente3@mailpit.test], Client[id=4, name=Cliente 4, email=cliente4@mailpit.test], Client[id=5, name=Cliente 5, email=cliente5@mailpit.test], Client[id=6, name=Cliente 6, email=cliente6@mailpit.test], Client[id=7, name=Cliente 7, email=cliente7@mailpit.test], Client[id=8, name=Cliente 8, email=cliente8@mailpit.test], Client[id=9, name=Cliente 9, email=cliente9@mailpit.test], Client[id=10, name=Cliente 10, email=cliente10@mailpit.test]], skips=[]]
+2026-12-18T19:09:12.539-05:00 DEBUG 12976 --- [batch-service] [    partition-2] o.s.retry.support.RetryTemplate          : Retry: count=2
+2026-12-18T19:09:12.560-05:00 DEBUG 12976 --- [batch-service] [    partition-2] o.s.retry.support.RetryTemplate          : Checking for rethrow: count=3
+2026-12-18T19:09:12.561-05:00 DEBUG 12976 --- [batch-service] [    partition-2] o.s.retry.support.RetryTemplate          : Rethrow in retry for policy: count=3
+2026-12-18T19:09:12.561-05:00 DEBUG 12976 --- [batch-service] [    partition-2] o.s.b.c.s.i.SimpleRetryExceptionHandler  : Handled non-fatal exception
+
+org.springframework.mail.MailSendException: Mail server connection failed. Failed messages: jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+; jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+; jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+; jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+; jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+; jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+; jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+; jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+; jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+; jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+
+	at org.springframework.mail.javamail.JavaMailSenderImpl.doSend(JavaMailSenderImpl.java:410) ~[spring-context-support-6.2.0.jar!/:6.2.0]
+	at org.springframework.mail.javamail.JavaMailSenderImpl.send(JavaMailSenderImpl.java:350) ~[spring-context-support-6.2.0.jar!/:6.2.0]
+	at com.escuelaing.edu.co.distribuited_systems.batch_service.job.SmtpEmailItemWriter.write(SmtpEmailItemWriter.java:40) ~[!/:0.0.1-SNAPSHOT]
+	at org.springframework.batch.core.step.item.SimpleChunkProcessor.writeItems(SimpleChunkProcessor.java:203) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.step.item.SimpleChunkProcessor.doWrite(SimpleChunkProcessor.java:170) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.step.item.FaultTolerantChunkProcessor.lambda$write$2(FaultTolerantChunkProcessor.java:331) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.retry.support.RetryTemplate.doExecute(RetryTemplate.java:357) ~[spring-retry-2.0.10.jar!/:na]
+	at org.springframework.retry.support.RetryTemplate.execute(RetryTemplate.java:276) ~[spring-retry-2.0.10.jar!/:na]
+	at org.springframework.batch.core.step.item.BatchRetryTemplate.execute(BatchRetryTemplate.java:216) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.step.item.FaultTolerantChunkProcessor.write(FaultTolerantChunkProcessor.java:414) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.step.item.SimpleChunkProcessor.process(SimpleChunkProcessor.java:227) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.step.item.ChunkOrientedTasklet.execute(ChunkOrientedTasklet.java:75) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.step.tasklet.TaskletStep$ChunkTransactionCallback.doInTransaction(TaskletStep.java:383) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.step.tasklet.TaskletStep$ChunkTransactionCallback.doInTransaction(TaskletStep.java:307) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.transaction.support.TransactionTemplate.execute(TransactionTemplate.java:140) ~[spring-tx-6.2.0.jar!/:6.2.0]
+	at org.springframework.batch.core.step.tasklet.TaskletStep$2.doInChunkContext(TaskletStep.java:250) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.scope.context.StepContextRepeatCallback.doInIteration(StepContextRepeatCallback.java:82) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.repeat.support.RepeatTemplate.getNextResult(RepeatTemplate.java:369) ~[spring-batch-infrastructure-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.repeat.support.RepeatTemplate.executeInternal(RepeatTemplate.java:206) ~[spring-batch-infrastructure-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.repeat.support.RepeatTemplate.iterate(RepeatTemplate.java:140) ~[spring-batch-infrastructure-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.step.tasklet.TaskletStep.doExecute(TaskletStep.java:235) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.step.AbstractStep.execute(AbstractStep.java:230) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.partition.support.TaskExecutorPartitionHandler.lambda$createTask$0(TaskExecutorPartitionHandler.java:132) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:1583) ~[na:na]
+Caused by: jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+
+	at org.eclipse.angus.mail.smtp.SMTPTransport.openServer(SMTPTransport.java:2231) ~[jakarta.mail-2.0.3.jar!/:na]
+	at org.eclipse.angus.mail.smtp.SMTPTransport.protocolConnect(SMTPTransport.java:729) ~[jakarta.mail-2.0.3.jar!/:na]
+	at jakarta.mail.Service.connect(Service.java:345) ~[jakarta.mail-2.0.3.jar!/:na]
+	at org.springframework.mail.javamail.JavaMailSenderImpl.connectTransport(JavaMailSenderImpl.java:480) ~[spring-context-support-6.2.0.jar!/:6.2.0]
+	at org.springframework.mail.javamail.JavaMailSenderImpl.doSend(JavaMailSenderImpl.java:399) ~[spring-context-support-6.2.0.jar!/:6.2.0]
+	... 26 common frames omitted
+
+2026-12-18T19:09:12.563-05:00 DEBUG 12976 --- [batch-service] [    partition-2] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:09:12.563-05:00 DEBUG 12976 --- [batch-service] [    partition-2] o.s.b.c.s.i.FaultTolerantChunkProcessor  : Attempting to write: [items=[Client[id=1, name=Cliente 1, email=cliente1@mailpit.test], Client[id=2, name=Cliente 2, email=cliente2@mailpit.test], Client[id=3, name=Cliente 3, email=cliente3@mailpit.test], Client[id=4, name=Cliente 4, email=cliente4@mailpit.test], Client[id=5, name=Cliente 5, email=cliente5@mailpit.test], Client[id=6, name=Cliente 6, email=cliente6@mailpit.test], Client[id=7, name=Cliente 7, email=cliente7@mailpit.test], Client[id=8, name=Cliente 8, email=cliente8@mailpit.test], Client[id=9, name=Cliente 9, email=cliente9@mailpit.test], Client[id=10, name=Cliente 10, email=cliente10@mailpit.test]], skips=[]]
+2026-12-18T19:09:12.564-05:00 DEBUG 12976 --- [batch-service] [    partition-2] o.s.b.c.s.i.SimpleRetryExceptionHandler  : Handled fatal exception
+2026-12-18T19:09:12.565-05:00 ERROR 12976 --- [batch-service] [    partition-2] o.s.batch.core.step.AbstractStep         : Encountered an error executing step notificationWorkerStep in job notificationJob
+
+org.springframework.retry.ExhaustedRetryException: Retry exhausted after last attempt in recovery path, but exception is not skippable.
+	at org.springframework.batch.core.step.item.FaultTolerantChunkProcessor.lambda$write$4(FaultTolerantChunkProcessor.java:401) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.retry.support.RetryTemplate.handleRetryExhausted(RetryTemplate.java:573) ~[spring-retry-2.0.10.jar!/:na]
+	at org.springframework.retry.support.RetryTemplate.doExecute(RetryTemplate.java:418) ~[spring-retry-2.0.10.jar!/:na]
+	at org.springframework.retry.support.RetryTemplate.execute(RetryTemplate.java:276) ~[spring-retry-2.0.10.jar!/:na]
+	at org.springframework.batch.core.step.item.BatchRetryTemplate.execute(BatchRetryTemplate.java:216) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.step.item.FaultTolerantChunkProcessor.write(FaultTolerantChunkProcessor.java:414) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.step.item.SimpleChunkProcessor.process(SimpleChunkProcessor.java:227) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.step.item.ChunkOrientedTasklet.execute(ChunkOrientedTasklet.java:75) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.step.tasklet.TaskletStep$ChunkTransactionCallback.doInTransaction(TaskletStep.java:383) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.step.tasklet.TaskletStep$ChunkTransactionCallback.doInTransaction(TaskletStep.java:307) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.transaction.support.TransactionTemplate.execute(TransactionTemplate.java:140) ~[spring-tx-6.2.0.jar!/:6.2.0]
+	at org.springframework.batch.core.step.tasklet.TaskletStep$2.doInChunkContext(TaskletStep.java:250) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.scope.context.StepContextRepeatCallback.doInIteration(StepContextRepeatCallback.java:82) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.repeat.support.RepeatTemplate.getNextResult(RepeatTemplate.java:369) ~[spring-batch-infrastructure-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.repeat.support.RepeatTemplate.executeInternal(RepeatTemplate.java:206) ~[spring-batch-infrastructure-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.repeat.support.RepeatTemplate.iterate(RepeatTemplate.java:140) ~[spring-batch-infrastructure-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.step.tasklet.TaskletStep.doExecute(TaskletStep.java:235) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.step.AbstractStep.execute(AbstractStep.java:230) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.partition.support.TaskExecutorPartitionHandler.lambda$createTask$0(TaskExecutorPartitionHandler.java:132) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:1583) ~[na:na]
+Caused by: org.springframework.mail.MailSendException: Mail server connection failed. Failed messages: jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+; jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+; jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+; jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+; jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+; jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+; jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+; jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+; jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+; jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+
+	at org.springframework.mail.javamail.JavaMailSenderImpl.doSend(JavaMailSenderImpl.java:410) ~[spring-context-support-6.2.0.jar!/:6.2.0]
+	at org.springframework.mail.javamail.JavaMailSenderImpl.send(JavaMailSenderImpl.java:350) ~[spring-context-support-6.2.0.jar!/:6.2.0]
+	at com.escuelaing.edu.co.distribuited_systems.batch_service.job.SmtpEmailItemWriter.write(SmtpEmailItemWriter.java:40) ~[!/:0.0.1-SNAPSHOT]
+	at org.springframework.batch.core.step.item.SimpleChunkProcessor.writeItems(SimpleChunkProcessor.java:203) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.step.item.SimpleChunkProcessor.doWrite(SimpleChunkProcessor.java:170) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.step.item.FaultTolerantChunkProcessor.lambda$write$2(FaultTolerantChunkProcessor.java:331) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.retry.support.RetryTemplate.doExecute(RetryTemplate.java:357) ~[spring-retry-2.0.10.jar!/:na]
+	... 20 common frames omitted
+Caused by: jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+
+	at org.eclipse.angus.mail.smtp.SMTPTransport.openServer(SMTPTransport.java:2231) ~[jakarta.mail-2.0.3.jar!/:na]
+	at org.eclipse.angus.mail.smtp.SMTPTransport.protocolConnect(SMTPTransport.java:729) ~[jakarta.mail-2.0.3.jar!/:na]
+	at jakarta.mail.Service.connect(Service.java:345) ~[jakarta.mail-2.0.3.jar!/:na]
+	at org.springframework.mail.javamail.JavaMailSenderImpl.connectTransport(JavaMailSenderImpl.java:480) ~[spring-context-support-6.2.0.jar!/:6.2.0]
+	at org.springframework.mail.javamail.JavaMailSenderImpl.doSend(JavaMailSenderImpl.java:399) ~[spring-context-support-6.2.0.jar!/:6.2.0]
+	... 26 common frames omitted
+
+2026-12-18T19:09:12.566-05:00  INFO 12976 --- [batch-service] [    partition-2] o.s.batch.core.step.AbstractStep         : Step: [notificationWorkerStep:partition0] executed in 1s620ms
+2026-12-18T19:09:12.568-05:00 ERROR 12976 --- [batch-service] [          job-2] o.s.batch.core.step.AbstractStep         : Encountered an error executing step notificationManagerStep in job notificationJob
+
+org.springframework.batch.core.JobExecutionException: Partition handler returned an unsuccessful step
+	at org.springframework.batch.core.partition.support.PartitionStep.doExecute(PartitionStep.java:108) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.step.AbstractStep.execute(AbstractStep.java:230) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.job.SimpleStepHandler.handleStep(SimpleStepHandler.java:153) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.job.AbstractJob.handleStep(AbstractJob.java:408) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.job.SimpleJob.doExecute(SimpleJob.java:127) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.job.AbstractJob.execute(AbstractJob.java:307) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.launch.support.TaskExecutorJobLauncher$1.run(TaskExecutorJobLauncher.java:155) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at java.base/java.lang.Thread.run(Thread.java:1583) ~[na:na]
+
+2026-12-18T19:09:12.568-05:00  INFO 12976 --- [batch-service] [          job-2] o.s.batch.core.step.AbstractStep         : Step: [notificationManagerStep] executed in 1s628ms
+2026-12-18T19:09:12.572-05:00  INFO 12976 --- [batch-service] [          job-2] o.s.b.c.l.s.TaskExecutorJobLauncher      : Job: [SimpleJob: [name=notificationJob]] completed with the following parameters: [{'maxId':'{value=10, type=class java.lang.Long, identifying=true}','gridSize':'{value=1, type=class java.lang.Long, identifying=true}','minId':'{value=1, type=class java.lang.Long, identifying=true}','documentType':'{value=PDF, type=class java.lang.String, identifying=true}','run.id':'{value=9c6a25b6-aeb6-4d98-aa66-823af1c1e423, type=class java.lang.String, identifying=true}'}] and the following status: [FAILED] in 1s635ms
+2026-12-18T19:09:13.020-05:00  INFO 12976 --- [batch-service] [          job-3] o.s.b.c.l.s.TaskExecutorJobLauncher      : Job: [SimpleJob: [name=notificationJob]] launched with the following parameters: [{'maxId':'{value=10, type=class java.lang.Long, identifying=true}','gridSize':'{value=1, type=class java.lang.Long, identifying=true}','minId':'{value=1, type=class java.lang.Long, identifying=true}','documentType':'{value=PDF, type=class java.lang.String, identifying=true}','run.id':'{value=9c6a25b6-aeb6-4d98-aa66-823af1c1e423, type=class java.lang.String, identifying=true}'}]
+2026-12-18T19:09:13.030-05:00  INFO 12976 --- [batch-service] [          job-3] o.s.batch.core.job.SimpleStepHandler     : Executing step: [notificationManagerStep]
+2026-12-18T19:09:13.042-05:00 DEBUG 12976 --- [batch-service] [    partition-3] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:09:13.044-05:00 DEBUG 12976 --- [batch-service] [    partition-3] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:09:13.046-05:00 DEBUG 12976 --- [batch-service] [    partition-3] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:09:13.046-05:00 DEBUG 12976 --- [batch-service] [    partition-3] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:09:13.047-05:00 DEBUG 12976 --- [batch-service] [    partition-3] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:09:13.047-05:00 DEBUG 12976 --- [batch-service] [    partition-3] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:09:13.047-05:00 DEBUG 12976 --- [batch-service] [    partition-3] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:09:13.048-05:00 DEBUG 12976 --- [batch-service] [    partition-3] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:09:13.049-05:00 DEBUG 12976 --- [batch-service] [    partition-3] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:09:13.050-05:00 DEBUG 12976 --- [batch-service] [    partition-3] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:09:13.050-05:00 DEBUG 12976 --- [batch-service] [    partition-3] o.s.b.c.s.i.FaultTolerantChunkProcessor  : Attempting to write: [items=[Client[id=1, name=Cliente 1, email=cliente1@mailpit.test], Client[id=2, name=Cliente 2, email=cliente2@mailpit.test], Client[id=3, name=Cliente 3, email=cliente3@mailpit.test], Client[id=4, name=Cliente 4, email=cliente4@mailpit.test], Client[id=5, name=Cliente 5, email=cliente5@mailpit.test], Client[id=6, name=Cliente 6, email=cliente6@mailpit.test], Client[id=7, name=Cliente 7, email=cliente7@mailpit.test], Client[id=8, name=Cliente 8, email=cliente8@mailpit.test], Client[id=9, name=Cliente 9, email=cliente9@mailpit.test], Client[id=10, name=Cliente 10, email=cliente10@mailpit.test]], skips=[]]
+2026-12-18T19:09:13.051-05:00 DEBUG 12976 --- [batch-service] [    partition-3] o.s.retry.support.RetryTemplate          : Retry: count=0
+2026-12-18T19:09:13.138-05:00 DEBUG 12976 --- [batch-service] [    partition-3] o.s.b.c.step.item.ChunkOrientedTasklet   : Inputs not busy, ended: true
+2026-12-18T19:09:13.139-05:00  INFO 12976 --- [batch-service] [    partition-3] o.s.batch.core.step.AbstractStep         : Step: [notificationWorkerStep:partition0] executed in 102ms
+2026-12-18T19:09:13.142-05:00  INFO 12976 --- [batch-service] [          job-3] o.s.batch.core.step.AbstractStep         : Step: [notificationManagerStep] executed in 110ms
+2026-12-18T19:09:13.147-05:00  INFO 12976 --- [batch-service] [          job-3] o.s.b.c.l.s.TaskExecutorJobLauncher      : Job: [SimpleJob: [name=notificationJob]] completed with the following parameters: [{'maxId':'{value=10, type=class java.lang.Long, identifying=true}','gridSize':'{value=1, type=class java.lang.Long, identifying=true}','minId':'{value=1, type=class java.lang.Long, identifying=true}','documentType':'{value=PDF, type=class java.lang.String, identifying=true}','run.id':'{value=9c6a25b6-aeb6-4d98-aa66-823af1c1e423, type=class java.lang.String, identifying=true}'}] and the following status: [COMPLETED] in 120ms

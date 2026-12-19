@@ -1,0 +1,16 @@
+# Escenario A: el SMTP rechaza las 2 primeras conexiones (extracto del log de batch-service)
+19:08:39.733 INFO [job-1] o.s.b.c.l.s.TaskExecutorJobLauncher: Job: [SimpleJob: [name=notificationJob]] launched with the following parameters: [{'maxId':'{value=10, type=class java.lang.Long, identifying=true}','gridSiz
+19:08:40.008 DEBUG [partition-1] o.s.b.c.s.i.FaultTolerantChunkProcessor: Attempting to write: [items=[Client[id=1, name=Cliente 1, email=cliente1@mailpit.test], Client[id=2, name=Cliente 2, email=cliente2@mailpit.test],
+19:08:40.168 DEBUG [partition-1] o.s.r.backoff.ExponentialBackOffPolicy: Sleeping for 500
+19:08:40.673 DEBUG [partition-1] o.s.retry.support.RetryTemplate: Checking for rethrow: count=1
+19:08:40.678 DEBUG [partition-1] o.s.b.c.s.i.SimpleRetryExceptionHandler: Handled non-fatal exception
+19:08:40.690 DEBUG [partition-1] o.s.b.c.s.i.FaultTolerantChunkProcessor: Attempting to write: [items=[Client[id=1, name=Cliente 1, email=cliente1@mailpit.test], Client[id=2, name=Cliente 2, email=cliente2@mailpit.test],
+19:08:40.690 DEBUG [partition-1] o.s.retry.support.RetryTemplate: Retry: count=1
+19:08:40.716 DEBUG [partition-1] o.s.r.backoff.ExponentialBackOffPolicy: Sleeping for 1000
+19:08:41.729 DEBUG [partition-1] o.s.retry.support.RetryTemplate: Checking for rethrow: count=2
+19:08:41.733 DEBUG [partition-1] o.s.b.c.s.i.SimpleRetryExceptionHandler: Handled non-fatal exception
+19:08:41.740 DEBUG [partition-1] o.s.b.c.s.i.FaultTolerantChunkProcessor: Attempting to write: [items=[Client[id=1, name=Cliente 1, email=cliente1@mailpit.test], Client[id=2, name=Cliente 2, email=cliente2@mailpit.test],
+19:08:41.740 DEBUG [partition-1] o.s.retry.support.RetryTemplate: Retry: count=2
+19:08:41.865 INFO [partition-1] o.s.batch.core.step.AbstractStep: Step: [notificationWorkerStep:partition0] executed in 1s996ms
+19:08:41.868 INFO [job-1] o.s.batch.core.step.AbstractStep: Step: [notificationManagerStep] executed in 2s80ms
+19:08:41.873 INFO [job-1] o.s.b.c.l.s.TaskExecutorJobLauncher: Job: [SimpleJob: [name=notificationJob]] completed with the following parameters: [{'maxId':'{value=10, type=class java.lang.Long, identifying=true}','gridSi
