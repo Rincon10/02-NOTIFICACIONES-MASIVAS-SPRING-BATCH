@@ -1,0 +1,5 @@
+11:11:21.746  SMTP intermitente en :2525 -> 127.0.0.1:1025 (fallar-primeras=0, caida=-1..-1s)
+11:11:32.797  conexion 1 aceptada -> 127.0.0.1:1025
+11:11:32.797  conexion 2 aceptada -> 127.0.0.1:1025
+11:11:32.797  conexion 3 aceptada -> 127.0.0.1:1025
+11:11:32.802  conexion 4 aceptada -> 127.0.0.1:1025

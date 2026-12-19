@@ -1,0 +1,117 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.0)
+
+2026-12-19T11:11:22.885-05:00  INFO 35376 --- [batch-service] [           main] c.e.e.c.d.b.BatchServiceApplication      : Starting BatchServiceApplication v0.0.1-SNAPSHOT using Java 21.0.1 with PID 35376 (C:\proyectos\02-NOTIFICACIONES-MASIVAS-SPRING-BATCH\batch-service\target\batch-service-0.0.1-SNAPSHOT.jar started by usuario in <repo>)
+2026-12-19T11:11:22.895-05:00  INFO 35376 --- [batch-service] [           main] c.e.e.c.d.b.BatchServiceApplication      : The following 1 profile is active: "h2"
+2026-12-19T11:11:25.550-05:00  INFO 35376 --- [batch-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8081 (http)
+2026-12-19T11:11:25.571-05:00  INFO 35376 --- [batch-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-19T11:11:25.571-05:00  INFO 35376 --- [batch-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.33]
+2026-12-19T11:11:25.617-05:00  INFO 35376 --- [batch-service] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-19T11:11:25.617-05:00  INFO 35376 --- [batch-service] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2627 ms
+2026-12-19T11:11:25.892-05:00  INFO 35376 --- [batch-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-19T11:11:26.262-05:00  INFO 35376 --- [batch-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:notifications user=SA
+2026-12-19T11:11:26.275-05:00  INFO 35376 --- [batch-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-19T11:11:26.293-05:00  INFO 35376 --- [batch-service] [           main] o.s.b.a.h2.H2ConsoleAutoConfiguration    : H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:notifications'
+2026-12-19T11:11:27.901-05:00  INFO 35376 --- [batch-service] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 4 endpoints beneath base path '/actuator'
+2026-12-19T11:11:28.087-05:00  INFO 35376 --- [batch-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8081 (http) with context path '/'
+2026-12-19T11:11:28.114-05:00  INFO 35376 --- [batch-service] [           main] c.e.e.c.d.b.BatchServiceApplication      : Started BatchServiceApplication in 5.837 seconds (process running for 6.43)
+2026-12-19T11:11:29.897-05:00  INFO 35376 --- [batch-service] [nio-8081-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-19T11:11:29.897-05:00  INFO 35376 --- [batch-service] [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-19T11:11:29.900-05:00  INFO 35376 --- [batch-service] [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 3 ms
+2026-12-19T11:11:32.371-05:00  INFO 35376 --- [batch-service] [          job-1] o.s.b.c.l.s.TaskExecutorJobLauncher      : Job: [SimpleJob: [name=notificationJob]] launched with the following parameters: [{'maxId':'{value=200, type=class java.lang.Long, identifying=true}','gridSize':'{value=4, type=class java.lang.Long, identifying=true}','minId':'{value=1, type=class java.lang.Long, identifying=true}','documentType':'{value=PDF, type=class java.lang.String, identifying=true}','run.id':'{value=ceb1848f-1755-477f-957c-d1cce89543c7, type=class java.lang.String, identifying=true}'}]
+2026-12-19T11:11:32.382-05:00  WARN 35376 --- [batch-service] [          job-1] i.m.p.PrometheusMeterRegistry            : The meter (MeterId{name='spring.batch.job.active', tags=[tag(spring.batch.job.name=notificationJob),tag(spring.batch.job.status=UNKNOWN)]}) registration has failed: Prometheus requires that all meters with the same name have the same set of tag keys. There is already an existing meter named 'spring.batch.job.active' containing tag keys [spring.batch.job.active.name]. The meter you are attempting to register has keys [spring.batch.job.name, spring.batch.job.status]. Note that subsequent logs will be logged at debug level.
+2026-12-19T11:11:32.391-05:00  INFO 35376 --- [batch-service] [          job-1] o.s.batch.core.job.SimpleStepHandler     : Executing step: [notificationManagerStep]
+2026-12-19T11:11:33.393-05:00  INFO 35376 --- [batch-service] [    partition-1] o.s.batch.core.step.AbstractStep         : Step: [notificationWorkerStep:partition0] executed in 965ms
+2026-12-19T11:11:33.393-05:00  INFO 35376 --- [batch-service] [    partition-3] o.s.batch.core.step.AbstractStep         : Step: [notificationWorkerStep:partition3] executed in 965ms
+2026-12-19T11:11:33.395-05:00  INFO 35376 --- [batch-service] [    partition-2] o.s.batch.core.step.AbstractStep         : Step: [notificationWorkerStep:partition2] executed in 967ms
+2026-12-19T11:11:33.395-05:00  INFO 35376 --- [batch-service] [    partition-4] o.s.batch.core.step.AbstractStep         : Step: [notificationWorkerStep:partition1] executed in 967ms
+2026-12-19T11:11:33.401-05:00  INFO 35376 --- [batch-service] [          job-1] o.s.batch.core.step.AbstractStep         : Step: [notificationManagerStep] executed in 1s10ms
+2026-12-19T11:11:33.411-05:00  INFO 35376 --- [batch-service] [          job-1] o.s.b.c.l.s.TaskExecutorJobLauncher      : Job: [SimpleJob: [name=notificationJob]] completed with the following parameters: [{'maxId':'{value=200, type=class java.lang.Long, identifying=true}','gridSize':'{value=4, type=class java.lang.Long, identifying=true}','minId':'{value=1, type=class java.lang.Long, identifying=true}','documentType':'{value=PDF, type=class java.lang.String, identifying=true}','run.id':'{value=ceb1848f-1755-477f-957c-d1cce89543c7, type=class java.lang.String, identifying=true}'}] and the following status: [COMPLETED] in 1s25ms
+2026-12-19T11:11:52.244-05:00  INFO 35376 --- [batch-service] [          job-2] o.s.b.c.l.s.TaskExecutorJobLauncher      : Job: [SimpleJob: [name=notificationJob]] launched with the following parameters: [{'maxId':'{value=10, type=class java.lang.Long, identifying=true}','gridSize':'{value=1, type=class java.lang.Long, identifying=true}','minId':'{value=1, type=class java.lang.Long, identifying=true}','documentType':'{value=PDF, type=class java.lang.String, identifying=true}','run.id':'{value=3ed85a35-6257-479d-ade5-4ba5efac38bf, type=class java.lang.String, identifying=true}'}]
+2026-12-19T11:11:52.247-05:00  INFO 35376 --- [batch-service] [          job-2] o.s.batch.core.job.SimpleStepHandler     : Executing step: [notificationManagerStep]
+2026-12-19T11:11:53.915-05:00  INFO 35376 --- [batch-service] [    partition-5] o.s.batch.core.step.AbstractStep         : Step: [notificationWorkerStep:partition0] executed in 1s665ms
+2026-12-19T11:11:53.919-05:00  INFO 35376 --- [batch-service] [          job-2] o.s.batch.core.step.AbstractStep         : Step: [notificationManagerStep] executed in 1s669ms
+2026-12-19T11:11:53.924-05:00  INFO 35376 --- [batch-service] [          job-2] o.s.b.c.l.s.TaskExecutorJobLauncher      : Job: [SimpleJob: [name=notificationJob]] completed with the following parameters: [{'maxId':'{value=10, type=class java.lang.Long, identifying=true}','gridSize':'{value=1, type=class java.lang.Long, identifying=true}','minId':'{value=1, type=class java.lang.Long, identifying=true}','documentType':'{value=PDF, type=class java.lang.String, identifying=true}','run.id':'{value=3ed85a35-6257-479d-ade5-4ba5efac38bf, type=class java.lang.String, identifying=true}'}] and the following status: [COMPLETED] in 1s678ms
+2026-12-19T11:11:56.518-05:00  INFO 35376 --- [batch-service] [          job-3] o.s.b.c.l.s.TaskExecutorJobLauncher      : Job: [SimpleJob: [name=notificationJob]] launched with the following parameters: [{'maxId':'{value=10, type=class java.lang.Long, identifying=true}','gridSize':'{value=1, type=class java.lang.Long, identifying=true}','minId':'{value=1, type=class java.lang.Long, identifying=true}','documentType':'{value=PDF, type=class java.lang.String, identifying=true}','run.id':'{value=d7b84bd9-f00d-4db7-b2e3-82e94f09bdd2, type=class java.lang.String, identifying=true}'}]
+2026-12-19T11:11:56.529-05:00  INFO 35376 --- [batch-service] [          job-3] o.s.batch.core.job.SimpleStepHandler     : Executing step: [notificationManagerStep]
+2026-12-19T11:11:58.137-05:00 ERROR 35376 --- [batch-service] [    partition-6] o.s.batch.core.step.AbstractStep         : Encountered an error executing step notificationWorkerStep in job notificationJob
+
+org.springframework.retry.ExhaustedRetryException: Retry exhausted after last attempt in recovery path, but exception is not skippable.
+	at org.springframework.batch.core.step.item.FaultTolerantChunkProcessor.lambda$write$4(FaultTolerantChunkProcessor.java:401) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.retry.support.RetryTemplate.handleRetryExhausted(RetryTemplate.java:573) ~[spring-retry-2.0.10.jar!/:na]
+	at org.springframework.retry.support.RetryTemplate.doExecute(RetryTemplate.java:418) ~[spring-retry-2.0.10.jar!/:na]
+	at org.springframework.retry.support.RetryTemplate.execute(RetryTemplate.java:276) ~[spring-retry-2.0.10.jar!/:na]
+	at org.springframework.batch.core.step.item.BatchRetryTemplate.execute(BatchRetryTemplate.java:216) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.step.item.FaultTolerantChunkProcessor.write(FaultTolerantChunkProcessor.java:414) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.step.item.SimpleChunkProcessor.process(SimpleChunkProcessor.java:227) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.step.item.ChunkOrientedTasklet.execute(ChunkOrientedTasklet.java:75) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.step.tasklet.TaskletStep$ChunkTransactionCallback.doInTransaction(TaskletStep.java:383) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.step.tasklet.TaskletStep$ChunkTransactionCallback.doInTransaction(TaskletStep.java:307) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.transaction.support.TransactionTemplate.execute(TransactionTemplate.java:140) ~[spring-tx-6.2.0.jar!/:6.2.0]
+	at org.springframework.batch.core.step.tasklet.TaskletStep$2.doInChunkContext(TaskletStep.java:250) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.scope.context.StepContextRepeatCallback.doInIteration(StepContextRepeatCallback.java:82) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.repeat.support.RepeatTemplate.getNextResult(RepeatTemplate.java:369) ~[spring-batch-infrastructure-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.repeat.support.RepeatTemplate.executeInternal(RepeatTemplate.java:206) ~[spring-batch-infrastructure-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.repeat.support.RepeatTemplate.iterate(RepeatTemplate.java:140) ~[spring-batch-infrastructure-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.step.tasklet.TaskletStep.doExecute(TaskletStep.java:235) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.step.AbstractStep.execute(AbstractStep.java:230) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.partition.support.TaskExecutorPartitionHandler.lambda$createTask$0(TaskExecutorPartitionHandler.java:132) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:1583) ~[na:na]
+Caused by: org.springframework.mail.MailSendException: Mail server connection failed. Failed messages: jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+; jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+; jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+; jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+; jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+; jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+; jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+; jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+; jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+; jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+
+	at org.springframework.mail.javamail.JavaMailSenderImpl.doSend(JavaMailSenderImpl.java:410) ~[spring-context-support-6.2.0.jar!/:6.2.0]
+	at org.springframework.mail.javamail.JavaMailSenderImpl.send(JavaMailSenderImpl.java:350) ~[spring-context-support-6.2.0.jar!/:6.2.0]
+	at com.escuelaing.edu.co.distribuited_systems.batch_service.job.writer.SmtpEmailItemWriter.write(SmtpEmailItemWriter.java:49) ~[!/:0.0.1-SNAPSHOT]
+	at org.springframework.batch.core.step.item.SimpleChunkProcessor.writeItems(SimpleChunkProcessor.java:203) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.step.item.SimpleChunkProcessor.doWrite(SimpleChunkProcessor.java:170) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.step.item.FaultTolerantChunkProcessor.lambda$write$2(FaultTolerantChunkProcessor.java:331) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.retry.support.RetryTemplate.doExecute(RetryTemplate.java:357) ~[spring-retry-2.0.10.jar!/:na]
+	... 20 common frames omitted
+Caused by: jakarta.mail.MessagingException: Got bad greeting from SMTP host: localhost, port: 2525, response: 421 mailpit.test Service not available, try again later
+
+	at org.eclipse.angus.mail.smtp.SMTPTransport.openServer(SMTPTransport.java:2231) ~[jakarta.mail-2.0.3.jar!/:na]
+	at org.eclipse.angus.mail.smtp.SMTPTransport.protocolConnect(SMTPTransport.java:729) ~[jakarta.mail-2.0.3.jar!/:na]
+	at jakarta.mail.Service.connect(Service.java:345) ~[jakarta.mail-2.0.3.jar!/:na]
+	at org.springframework.mail.javamail.JavaMailSenderImpl.connectTransport(JavaMailSenderImpl.java:480) ~[spring-context-support-6.2.0.jar!/:6.2.0]
+	at org.springframework.mail.javamail.JavaMailSenderImpl.doSend(JavaMailSenderImpl.java:399) ~[spring-context-support-6.2.0.jar!/:6.2.0]
+	... 26 common frames omitted
+
+2026-12-19T11:11:58.141-05:00  INFO 35376 --- [batch-service] [    partition-6] o.s.batch.core.step.AbstractStep         : Step: [notificationWorkerStep:partition0] executed in 1s608ms
+2026-12-19T11:11:58.141-05:00 ERROR 35376 --- [batch-service] [          job-3] o.s.batch.core.step.AbstractStep         : Encountered an error executing step notificationManagerStep in job notificationJob
+
+org.springframework.batch.core.JobExecutionException: Partition handler returned an unsuccessful step
+	at org.springframework.batch.core.partition.support.PartitionStep.doExecute(PartitionStep.java:108) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.step.AbstractStep.execute(AbstractStep.java:230) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.job.SimpleStepHandler.handleStep(SimpleStepHandler.java:153) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.job.AbstractJob.handleStep(AbstractJob.java:408) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.job.SimpleJob.doExecute(SimpleJob.java:127) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.job.AbstractJob.execute(AbstractJob.java:307) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at org.springframework.batch.core.launch.support.TaskExecutorJobLauncher$1.run(TaskExecutorJobLauncher.java:155) ~[spring-batch-core-5.2.0.jar!/:5.2.0]
+	at java.base/java.lang.Thread.run(Thread.java:1583) ~[na:na]
+
+2026-12-19T11:11:58.141-05:00  INFO 35376 --- [batch-service] [          job-3] o.s.batch.core.step.AbstractStep         : Step: [notificationManagerStep] executed in 1s611ms
+2026-12-19T11:11:58.148-05:00  INFO 35376 --- [batch-service] [          job-3] o.s.b.c.l.s.TaskExecutorJobLauncher      : Job: [SimpleJob: [name=notificationJob]] completed with the following parameters: [{'maxId':'{value=10, type=class java.lang.Long, identifying=true}','gridSize':'{value=1, type=class java.lang.Long, identifying=true}','minId':'{value=1, type=class java.lang.Long, identifying=true}','documentType':'{value=PDF, type=class java.lang.String, identifying=true}','run.id':'{value=d7b84bd9-f00d-4db7-b2e3-82e94f09bdd2, type=class java.lang.String, identifying=true}'}] and the following status: [FAILED] in 1s623ms
+2026-12-19T11:11:58.577-05:00  INFO 35376 --- [batch-service] [          job-4] o.s.b.c.l.s.TaskExecutorJobLauncher      : Job: [SimpleJob: [name=notificationJob]] launched with the following parameters: [{'maxId':'{value=10, type=class java.lang.Long, identifying=true}','gridSize':'{value=1, type=class java.lang.Long, identifying=true}','minId':'{value=1, type=class java.lang.Long, identifying=true}','documentType':'{value=PDF, type=class java.lang.String, identifying=true}','run.id':'{value=d7b84bd9-f00d-4db7-b2e3-82e94f09bdd2, type=class java.lang.String, identifying=true}'}]
+2026-12-19T11:11:58.580-05:00  INFO 35376 --- [batch-service] [          job-4] o.s.batch.core.job.SimpleStepHandler     : Executing step: [notificationManagerStep]
+2026-12-19T11:11:58.649-05:00  INFO 35376 --- [batch-service] [    partition-7] o.s.batch.core.step.AbstractStep         : Step: [notificationWorkerStep:partition0] executed in 61ms
+2026-12-19T11:11:58.651-05:00  INFO 35376 --- [batch-service] [          job-4] o.s.batch.core.step.AbstractStep         : Step: [notificationManagerStep] executed in 71ms
+2026-12-19T11:11:58.654-05:00  INFO 35376 --- [batch-service] [          job-4] o.s.b.c.l.s.TaskExecutorJobLauncher      : Job: [SimpleJob: [name=notificationJob]] completed with the following parameters: [{'maxId':'{value=10, type=class java.lang.Long, identifying=true}','gridSize':'{value=1, type=class java.lang.Long, identifying=true}','minId':'{value=1, type=class java.lang.Long, identifying=true}','documentType':'{value=PDF, type=class java.lang.String, identifying=true}','run.id':'{value=d7b84bd9-f00d-4db7-b2e3-82e94f09bdd2, type=class java.lang.String, identifying=true}'}] and the following status: [COMPLETED] in 76ms
