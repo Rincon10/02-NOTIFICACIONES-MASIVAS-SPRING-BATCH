@@ -107,9 +107,31 @@ aún no leyó.
 | **Horizontal con réplicas** | No | — | Ver §1 |
 | **Horizontal con sharding** | Sí, con coordinación manual | Apps separadas `batch-service-1..N`, cada una lanzada con `{"shardIndex":i,"shardCount":N}` | Reparto estático; si una instancia cae, su porción espera a que alguien la reinicie (§3); cambiar N obliga a recalcular los rangos; recursos compartidos (§5) |
 
-En la práctica, con el diseño actual batch-service **escala verticalmente de forma natural** y **horizontalmente solo
-con intervención manual**. Las pruebas por tamaño muestran el techo de una instancia de 0,5 vCPU: el throughput se
-estabiliza en ~150 correos/s desde 5000 clientes (`docs/evidencias/pruebas-tamano/README.md`).
+Las pruebas por tamaño muestran el techo de una instancia de 0,5 vCPU: el throughput se estabiliza en ~150 correos/s
+desde 5000 clientes (`docs/evidencias/pruebas-tamano/README.md`).
+
+### El límite es del diseño, no del framework
+
+Spring Batch sí ofrece escalado horizontal:
+
+- **Remote partitioning:** el manager publica cada partición en un broker (Kafka, RabbitMQ) y cualquier worker la
+  toma; añadir workers reparte el trabajo.
+- **Remote chunking:** el manager lee y los workers procesan y escriben los chunks que reciben por el broker.
+- **Spring Cloud Task / Data Flow (`DeployerPartitionHandler`):** lanza cada partición como un contenedor o pod
+  aparte.
+
+Los tres necesitan infraestructura adicional (un broker o una plataforma de despliegue) y mantienen un **coordinador
+central por job**: el manager decide el reparto al inicio, sobre un trabajo finito y conocido de antemano. Añadir
+instancias a mitad de un job no lo acelera, porque sus particiones ya están asignadas. Por eso, aun con esos
+mecanismos, el escalado de un proceso por lotes no es elástico como el de un consumidor de eventos.
+
+### Conclusión
+
+Con el diseño implementado, la alternativa Spring Batch escala de forma vertical (más CPU, hilos y particiones dentro
+de una instancia) y horizontal solo mediante *sharding* coordinado manualmente. El framework ofrece escalado
+horizontal mediante *remote partitioning* o *remote chunking*, pero requiere un broker de mensajería y mantiene un
+coordinador central por job; por ello su escalado no es elástico como el de la arquitectura basada en eventos, donde
+añadir consumidores redistribuye la carga automáticamente.
 
 ## 7. Qué haría falta para escalar y recuperarse sin intervención
 
