@@ -102,3 +102,4 @@ SPRING_PROFILES_ACTIVE=h2 MAIL_HOST=localhost MAIL_PORT=1025 java -jar target/ba
 - Protocolo comparativo de las tres alternativas: `docs/BENCHMARK-COMPARATIVO.md` en el repositorio de Spring Cloud.
 - Script: `./scripts/benchmark.sh <volumen> <gridSize> [repetición]` (`DOCUMENT_TYPE=NONE` para medir sin PDF).
 - Azure Container Apps: [docs/DESPLIEGUE-AZURE.md](docs/DESPLIEGUE-AZURE.md).
+- Resiliencia (reintentos con backoff y reinicio del job, con evidencia): [docs/RESILIENCIA.md](docs/RESILIENCIA.md).

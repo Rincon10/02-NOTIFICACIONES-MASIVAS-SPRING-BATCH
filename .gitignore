@@ -105,3 +105,6 @@ fabric.properties
 
 # Resultados locales del benchmark
 results/
+
+# Logs de evidencia de las demos de resiliencia (anonimizados)
+!docs/evidencias/**/*.log

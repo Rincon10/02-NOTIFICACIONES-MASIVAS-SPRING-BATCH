@@ -1,0 +1,14 @@
+# Estado de los jobs devuelto por GET /api/jobs/{id} (18-dic-2026)
+
+Escenario A (SMTP rechaza las 2 primeras conexiones), job 1:
+{"executionId":1,"status":"COMPLETED","parameters":{"minId":1,"maxId":10,"gridSize":1,"documentType":"PDF"},
+ "durationMs":2115,"partitions":1,"readCount":10,"writeCount":10,"filterCount":0,"skipCount":0,"rollbackCount":2}
+Mailpit: 10 mensajes, 10 destinatarios unicos, 10 PDF integros.
+
+Escenario B (SMTP rechaza 3 conexiones = limite de reintentos), job 2:
+{"executionId":2,"status":"FAILED","readCount":10,"writeCount":0,"rollbackCount":4,"durationMs":1635}
+Mailpit tras el fallo: 0 mensajes (nada enviado a medias, nada perdido: los 10 siguen pendientes).
+
+Reinicio del job 2 (POST /api/jobs/2/restart), ejecucion 3, mismos parametros:
+{"executionId":3,"status":"COMPLETED","readCount":10,"writeCount":10,"rollbackCount":0,"durationMs":120}
+Mailpit tras el reinicio: 10 mensajes, 10 destinatarios unicos, 10 PDF integros.
