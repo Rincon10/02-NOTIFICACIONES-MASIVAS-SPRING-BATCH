@@ -31,6 +31,8 @@ notificación: una sola petición lanza todo el lote, así que no aplica la late
 Las ejecuciones 3 y 4 (también de 500) se descartaron porque fallaron las capturas de pantalla; se repitió como la
 ejecución 5 para que capturas, logs y tiempos sean de la misma corrida.
 
+Comparación inicial con la arquitectura de eventos (incluido el efecto del scheduler del outbox): [COMPARACION-INICIAL-EVENTOS.md](COMPARACION-INICIAL-EVENTOS.md).
+
 ## Archivos de cada carpeta (`500/`, `2000/`, `5000/`, `20000/`)
 
 | Archivo | Contenido |
